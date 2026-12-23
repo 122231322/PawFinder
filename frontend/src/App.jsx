@@ -1,0 +1,55 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import ProtectedRoute from './components/ProtectedRoute';
+
+import Home from './pages/Home';
+import FindPet from './pages/FindPet';
+import PetProfile from './pages/PetProfile';
+import LostFound from './pages/LostFound';
+import ReportLostPet from './pages/ReportLostPet';
+import ReportFoundPet from './pages/ReportFoundPet';
+import EditReport from './pages/EditReport';
+import Chats from './pages/Chats';
+import Login from './pages/Login';
+import Register from './pages/Register';
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="app-layout">
+          <Navbar />
+          <main className="app-main">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/pets" element={<FindPet />} />
+              <Route path="/pets/:id" element={<PetProfile />} />
+              <Route path="/lost-found" element={<LostFound />} />
+              <Route path="/lost-found/lost" element={<ReportLostPet />} />
+              <Route path="/lost-found/found" element={<ReportFoundPet />} />
+              <Route path="/lost-found/edit/:id" element={<EditReport />} />
+
+              <Route
+                path="/chats"
+                element={
+                  <ProtectedRoute>
+                    <Chats />
+                  </ProtectedRoute>
+                }
+              />
+
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+export default App;

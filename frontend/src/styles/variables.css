@@ -1,0 +1,75 @@
+/*
+ * PawFinder — Official Color Palette & Design Tokens
+ */
+
+:root {
+  /* Official 5-Color Palette */
+  --color-pastel-blue: #D6FCFF;
+  --color-pastel-pink: #FFD9EF;
+  --color-pastel-yellow: #F5F7CD;
+  --color-warm-brown: #907162;
+  --color-bright-pink: #FCACD1;
+
+  /* Semantic Color Mapping */
+  --color-primary: var(--color-bright-pink);
+  --color-primary-hover: #f792c1;
+  --color-secondary: var(--color-pastel-blue);
+  --color-secondary-hover: #bcf6fb;
+  --color-accent: var(--color-pastel-yellow);
+  --color-surface-pink: var(--color-pastel-pink);
+
+  /* Text & Contrast (Warm Brown) */
+  --color-text-primary: #4e3b31;
+  --color-text-secondary: var(--color-warm-brown);
+  --color-text-muted: #a68b7e;
+  --color-text-on-primary: #4e3b31;
+  --color-paw: var(--color-warm-brown);
+
+  /* Surfaces & Borders */
+  --color-bg: #fffbfc;
+  --color-surface: #ffffff;
+  --color-surface-alt: var(--color-pastel-pink);
+  --color-border: #f2dce8;
+  --color-border-strong: rgba(144, 113, 98, 0.25);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max-width: 1140px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Soft Shadows */
+  --shadow-sm: 0 2px 8px rgba(144, 113, 98, 0.08);
+  --shadow-md: 0 8px 24px rgba(144, 113, 98, 0.12);
+  --shadow-lg: 0 14px 36px rgba(144, 113, 98, 0.15);
+}
+
+/* Pink Theme */
+[data-theme='pink'] {
+  --color-bg: #fff0f7;
+  --color-surface: #fff6fa;
+  --color-surface-alt: #ffd9ef;
+  --color-border: #fcacd1;
+  --color-border-strong: rgba(144, 113, 98, 0.3);
+}
+
+/* Black Theme */
+[data-theme='black'] {
+  --color-bg: #18141a;
+  --color-surface: #231d26;
+  --color-surface-alt: #322836;
+  --color-text-primary: #fdf4f8;
+  --color-text-secondary: #e2cfd8;
+  --color-text-muted: #b89fad;
+  --color-text-on-primary: #231d26;
+  --color-border: #4a3a4f;
+  --color-border-strong: rgba(252, 172, 209, 0.35);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+  --color-paw: #FCACD1;
+}

@@ -1,0 +1,20 @@
+{
+  "name": "pawfinder-backend",
+  "version": "1.0.0",
+  "description": "Backend service for PawFinder",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  }
+}
