@@ -143,6 +143,59 @@ function Navbar() {
               <span>Your Chats</span>
             </NavLink>
 
+            <span
+              className="navbar-divider navbar-account-divider"
+              aria-hidden="true"
+            />
+
+            {isLoggedIn ? (
+              <div className="navbar-account-area" aria-label="Account controls">
+                <span className="navbar-avatar" aria-hidden="true">
+                  {accountInitial}
+                </span>
+                <div className="navbar-account-text">
+                  <span className="navbar-account-label">Your Account</span>
+                  <button
+                    type="button"
+                    className="navbar-logout-btn"
+                    onClick={handleLogout}
+                  >
+                    Log Out
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                to="/register"
+                className="nav-link nav-link-cta"
+                onClick={closeMenu}
+              >
+                Sign Up
+              </NavLink>
+            )}
+
+            <NavLink
+              to="/settings"
+              className="navbar-settings-btn"
+              aria-label="Settings"
+              title="Settings"
+              onClick={closeMenu}
+            >
+              <svg
+                className="navbar-settings-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </NavLink>
+
             <div className="theme-selector-wrap" ref={themeWrapRef}>
               <button
                 type="button"
@@ -176,37 +229,6 @@ function Navbar() {
                 </div>
               )}
             </div>
-
-            <span
-              className="navbar-divider navbar-account-divider"
-              aria-hidden="true"
-            />
-
-            {isLoggedIn ? (
-              <div className="navbar-account-area" aria-label="Account controls">
-                <span className="navbar-avatar" aria-hidden="true">
-                  {accountInitial}
-                </span>
-                <div className="navbar-account-text">
-                  <span className="navbar-account-label">Your Account</span>
-                  <button
-                    type="button"
-                    className="navbar-logout-btn"
-                    onClick={handleLogout}
-                  >
-                    Log Out
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <NavLink
-                to="/register"
-                className="nav-link nav-link-cta"
-                onClick={closeMenu}
-              >
-                Sign Up
-              </NavLink>
-            )}
           </div>
         </nav>
       </div>

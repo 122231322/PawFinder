@@ -142,6 +142,40 @@
   text-decoration-color: #cf5690;
 }
 
+.navbar-settings-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-pastel-pink);
+  border: 1.5px solid var(--color-bright-pink);
+  color: #cf5690;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  margin-left: 0.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.navbar-settings-btn:hover {
+  transform: translateY(-1px) rotate(18deg);
+  background-color: #ffd0eb;
+  box-shadow: var(--shadow-md);
+}
+
+.navbar-settings-btn.active {
+  background-color: var(--color-bright-pink);
+  color: #4e3b31;
+}
+
+.navbar-settings-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -228,27 +262,30 @@
 }
 
 .theme-trigger-btn {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  padding: 0.32rem 0.45rem;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: var(--color-pastel-pink);
+  border: 1.5px solid var(--color-bright-pink);
+  border-radius: 50%;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .theme-trigger-btn:hover {
   transform: translateY(-1px);
-  border-color: var(--color-bright-pink);
+  background-color: #ffd0eb;
   box-shadow: var(--shadow-md);
 }
 
 .theme-trigger-img {
-  height: 26px;
-  width: 26px;
+  height: 20px;
+  width: 20px;
   object-fit: contain;
 }
 
@@ -403,6 +440,11 @@
   .navbar-account-area {
     justify-content: center;
     padding: 0.35rem 0 0.15rem;
+  }
+
+  .navbar-settings-btn {
+    align-self: center;
+    margin-left: 0;
   }
 
   .nav-link {

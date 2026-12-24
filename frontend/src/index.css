@@ -176,6 +176,28 @@ img {
   font-size: 1.05rem;
 }
 
+/* Custom Pink Paw Cursor (ON by default, toggled via Settings) */
+html[data-paw-cursor='on'],
+html[data-paw-cursor='on'] body {
+  cursor: url('/assets/pawfinder-cursor-32.png') 16 4, auto;
+}
+
+html[data-paw-cursor='on'] a,
+html[data-paw-cursor='on'] button,
+html[data-paw-cursor='on'] select,
+html[data-paw-cursor='on'] [role='button'],
+html[data-paw-cursor='on'] label[for] {
+  cursor: url('/assets/pawfinder-cursor-32.png') 16 4, pointer;
+}
+
+html[data-paw-cursor='on'] input[type='text'],
+html[data-paw-cursor='on'] input[type='email'],
+html[data-paw-cursor='on'] input[type='password'],
+html[data-paw-cursor='on'] input[type='search'],
+html[data-paw-cursor='on'] textarea {
+  cursor: text;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,

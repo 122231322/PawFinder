@@ -216,3 +216,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Black Theme — Readable dark text on pastel badges/cards */
+[data-theme='black'] .profile-species-badge,
+[data-theme='black'] .profile-fact dd,
+[data-theme='black'] .personality-tag {
+  color: #2c2026;
+}
+
+[data-theme='black'] .profile-fact dt {
+  color: #4e3b31;
+}

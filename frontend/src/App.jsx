@@ -1,5 +1,10 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import {
+  applyCustomCursor,
+  getCustomCursorEnabled,
+} from './utils/cursorPreference';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -16,8 +21,13 @@ import EditReport from './pages/EditReport';
 import Chats from './pages/Chats';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Settings from './pages/Settings';
 
 function App() {
+  useEffect(() => {
+    applyCustomCursor(getCustomCursorEnabled());
+  }, []);
+
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -44,6 +54,7 @@ function App() {
 
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/settings" element={<Settings />} />
             </Routes>
           </main>
           <Footer />

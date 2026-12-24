@@ -1,0 +1,104 @@
+.settings-card {
+  max-width: 620px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.settings-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settings-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.settings-cursor-preview {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.settings-info h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.settings-info p {
+  font-size: 0.94rem;
+  color: var(--color-text-secondary);
+}
+
+/* Accessible Pill Toggle Switch */
+.settings-toggle {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: #e6d6df;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.settings-toggle.is-on {
+  background-color: var(--color-bright-pink);
+  border-color: var(--color-bright-pink);
+}
+
+.settings-toggle:focus-visible {
+  outline: 2px solid var(--color-warm-brown);
+  outline-offset: 2px;
+}
+
+.settings-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(144, 113, 98, 0.24);
+  transition: transform 0.2s ease;
+}
+
+.settings-toggle.is-on .settings-toggle-thumb {
+  transform: translateX(24px);
+}
+
+[data-theme='black'] .settings-toggle {
+  background-color: #4a3a4f;
+}
+
+[data-theme='black'] .settings-toggle.is-on {
+  background-color: var(--color-bright-pink);
+}
+
+@media (max-width: 520px) {
+  .settings-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .settings-row {
+    gap: 1rem;
+  }
+}

@@ -87,7 +87,17 @@ function AiChatBubble() {
               onClick={() => setIsOpen(false)}
               aria-label="Close AI chat"
             >
-              ×
+              <svg
+                className="ai-close-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
             </button>
           </header>
 
