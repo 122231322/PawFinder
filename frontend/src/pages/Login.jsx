@@ -96,7 +96,7 @@ function Login() {
           </form>
 
           <p className="auth-footer">
-            Don&apos;t have an account? <Link to="/register">Register</Link>
+            Don&apos;t have an account yet? <Link to="/register">Sign up</Link>
           </p>
         </div>
       </div>

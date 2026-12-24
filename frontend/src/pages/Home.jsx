@@ -2,6 +2,15 @@ import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import './Home.css';
 
+const EXPLORE_CATEGORIES = [
+  { label: 'Dogs', icon: '🐶', to: '/pets' },
+  { label: 'Cats', icon: '🐱', to: '/pets' },
+  { label: 'Bunnies', icon: '🐰', to: '/pets' },
+  { label: 'Birds', icon: '🐦', to: '/pets' },
+  { label: 'Other', icon: '✨', to: '/pets' },
+  { label: 'All Animals', icon: 'paw', to: '/pets' },
+];
+
 const SAMPLE_ANIMALS = [
   {
     id: 1,
@@ -44,155 +53,184 @@ const SAMPLE_ANIMALS = [
 function Home() {
   return (
     <div className="home-page">
-      {/* Hero Section (Preserved) */}
-      <section className="hero">
-        <div className="container hero-grid">
-          <div className="hero-content">
-            <span className="hero-badge">
-              <PawIcon size={18} color="var(--color-warm-brown)" />
-              <span>PawFinder</span>
-            </span>
-            <h1 className="hero-slogan">ყველა თათს — თავისი სახლი</h1>
-            <p className="hero-description">
-              A warm, community-driven platform helping homeless animals find
-              loving families and reuniting lost pets with the people who love
-              them.
-            </p>
-            <div className="hero-actions">
-              <Link to="/pets" className="btn btn-primary">
-                Find a Pet
-              </Link>
-              <Link to="/lost-found" className="btn btn-secondary">
-                Lost &amp; Found
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-media">
-            <div className="hero-image-frame">
-              <img
-                src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
-                alt="Happy dogs running together outdoors"
-                className="hero-image"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section A — How PawFinder Helps */}
-      <section className="helps-section">
+      {/* 1. Framed Hero Banner (Reference Layout) */}
+      <section className="hero-band">
         <div className="container">
-          <div className="section-heading">
-            <div className="section-title-row">
-              <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-              <h2>How PawFinder Helps</h2>
-            </div>
-            <p>
-              Every animal deserves safety, care, and a place to belong.
-            </p>
-          </div>
-
-          <div className="helps-grid">
-            <article className="helps-card helps-card-pink">
-              <div className="helps-card-image-wrap">
+          <div className="hero-card">
+            <div className="hero-content">
+              <span className="hero-badge">
                 <img
-                  src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=700&q=80"
-                  alt="Dog and cat resting together in a loving home"
-                  className="helps-card-image"
+                  src="/assets/pawfinder-paw.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="hero-badge-paw"
                 />
-              </div>
-              <div className="helps-card-body">
-                <h3>Find a Home</h3>
-                <p>
-                  Discover homeless dogs and cats waiting for adoption. Browse
-                  available animals and connect directly with their caregivers
-                  to give them a safe, loving forever home.
-                </p>
-                <Link to="/pets" className="helps-link">
-                  Browse Adoptable Pets →
+                <span>PawFinder</span>
+              </span>
+              <h1 className="hero-slogan">ყველა თათს — თავისი სახლი</h1>
+              <p className="hero-description">
+                A warm, community-driven platform helping homeless animals find
+                loving families and reuniting lost pets with the people who love
+                them.
+              </p>
+              <div className="hero-actions">
+                <Link to="/pets" className="btn btn-primary">
+                  Find a Pet
+                </Link>
+                <Link to="/lost-found" className="btn btn-secondary">
+                  Lost &amp; Found
                 </Link>
               </div>
-            </article>
+            </div>
 
-            <article className="helps-card helps-card-blue">
-              <div className="helps-card-image-wrap">
+            <div className="hero-media">
+              <div className="hero-image-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=700&q=80"
-                  alt="Friendly dog looking ahead"
-                  className="helps-card-image"
+                  src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
+                  alt="Happy dogs running together outdoors"
+                  className="hero-image"
                 />
               </div>
-              <div className="helps-card-body">
-                <h3>Lost &amp; Found</h3>
-                <p>
-                  Publish lost or found pet announcements in seconds. Share key
-                  details with the community so missing pets can reunite with
-                  their worried families faster.
-                </p>
-                <Link to="/lost-found" className="helps-link">
-                  Explore Lost &amp; Found →
-                </Link>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Section B — How It Works */}
-      <section className="steps-section">
-        <div className="container steps-container">
-          <PawIcon
-            size={34}
-            color="var(--color-bright-pink)"
-            className="deco-paw deco-paw-left"
-          />
-          <PawIcon
-            size={28}
-            color="var(--color-bright-pink)"
-            className="deco-paw deco-paw-right"
-          />
-
-          <div className="section-heading">
-            <div className="section-title-row">
-              <PawIcon size={24} withCircle circleBg="var(--color-surface)" />
-              <h2>How It Works</h2>
-            </div>
-            <p>Three simple steps to make a difference.</p>
-          </div>
-
-          <div className="steps-grid">
-            <div className="step-card">
-              <span className="step-number">1</span>
-              <h3>Discover</h3>
-              <p>
-                Browse available animals looking for adoption or check
-                lost-and-found announcements in your area.
-              </p>
-            </div>
-
-            <div className="step-card">
-              <span className="step-number">2</span>
-              <h3>Connect</h3>
-              <p>
-                Reach out to the caregiver, rescuer, or pet owner responsible
-                for the animal.
-              </p>
-            </div>
-
-            <div className="step-card">
-              <span className="step-number">3</span>
-              <h3>Find Home</h3>
-              <p>
-                Help an animal start a new chapter with a loving family or
-                return safely home.
-              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section C — Featured Animals */}
+      {/* 2. Explore Category Pill Row (Reference Layout) */}
+      <section className="explore-strip" aria-labelledby="explore-heading">
+        <div className="container">
+          <h2 id="explore-heading" className="home-band-title">
+            Explore Sweet Friends Waiting for You
+          </h2>
+          <div className="explore-pills">
+            {EXPLORE_CATEGORIES.map((item) => (
+              <Link key={item.label} to={item.to} className="explore-pill">
+                <span className="explore-pill-icon" aria-hidden="true">
+                  {item.icon === 'paw' ? (
+                    <img
+                      src="/assets/pawfinder-paw.png"
+                      alt=""
+                      className="explore-pill-paw"
+                    />
+                  ) : (
+                    item.icon
+                  )}
+                </span>
+                <span>{item.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Main Asymmetric Split Band (Reference Layout) */}
+      <section className="overview-band">
+        <div className="container overview-grid">
+          {/* Left — Daily Animal News (replaces Pet of the Week) */}
+          <div className="overview-col">
+            <h2 className="home-band-title">Daily Animal News</h2>
+            <article className="news-feature-card">
+              <div className="news-visual" aria-hidden="true">
+                <div className="news-visual-circle">
+                  <img
+                    src="/assets/pawfinder-paw.png"
+                    alt=""
+                    className="news-visual-paw"
+                  />
+                </div>
+                <span className="news-badge">Coming Soon</span>
+              </div>
+
+              <div className="news-body">
+                <h3>Daily Updates &amp; Care Tips</h3>
+                <p>
+                  This space is reserved for daily animal news, rescue updates,
+                  and helpful pet-care stories.
+                </p>
+                <div className="news-actions">
+                  <Link to="/pets" className="btn btn-primary news-btn">
+                    Browse Pets
+                  </Link>
+                  <Link to="/lost-found" className="btn btn-secondary news-btn">
+                    Lost &amp; Found
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* Right — Stacked Easy Steps + How PawFinder Helps */}
+          <div className="overview-col overview-right-stack">
+            <div>
+              <h2 className="home-band-title">How It Works</h2>
+              <div className="compact-steps-grid">
+                <div className="compact-step-card">
+                  <span className="step-number">1</span>
+                  <h3>Discover</h3>
+                  <p>Browse adoptable pets or check lost &amp; found posts.</p>
+                </div>
+
+                <div className="compact-step-card">
+                  <span className="step-number">2</span>
+                  <h3>Connect</h3>
+                  <p>Reach out directly to the caregiver or pet owner.</p>
+                </div>
+
+                <div className="compact-step-card">
+                  <span className="step-number">3</span>
+                  <h3>Find Home</h3>
+                  <p>Start a loving new chapter or reunite a lost pet.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="home-band-title">How PawFinder Helps</h2>
+              <div className="compact-helps-grid">
+                <article className="compact-help-card compact-help-pink">
+                  <div className="compact-help-img-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=500&q=80"
+                      alt="Dog and cat resting together in a loving home"
+                      className="compact-help-img"
+                    />
+                  </div>
+                  <div className="compact-help-body">
+                    <h3>Find a Home</h3>
+                    <p>
+                      Discover dogs and cats waiting for adoption near you.
+                    </p>
+                    <Link to="/pets" className="helps-link">
+                      Browse Adoptable Pets →
+                    </Link>
+                  </div>
+                </article>
+
+                <article className="compact-help-card compact-help-blue">
+                  <div className="compact-help-img-wrap">
+                    <img
+                      src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=500&q=80"
+                      alt="Friendly dog looking ahead"
+                      className="compact-help-img"
+                    />
+                  </div>
+                  <div className="compact-help-body">
+                    <h3>Lost &amp; Found</h3>
+                    <p>
+                      Publish missing or found pet announcements quickly.
+                    </p>
+                    <Link to="/lost-found" className="helps-link">
+                      Explore Lost &amp; Found →
+                    </Link>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Featured Animals (Preserved Existing Content) */}
       <section className="featured-section">
         <div className="container">
           <div className="section-heading">
@@ -200,9 +238,7 @@ function Home() {
               <PawIcon size={24} withCircle circleBg="var(--color-pastel-blue)" />
               <h2>Meet Your Future Best Friend</h2>
             </div>
-            <p>
-              A few of the wonderful companions waiting to meet you.
-            </p>
+            <p>A few of the wonderful companions waiting to meet you.</p>
           </div>
 
           <div className="featured-grid">
@@ -236,7 +272,7 @@ function Home() {
         </div>
       </section>
 
-      {/* Section D — Final Call to Action */}
+      {/* 5. Final Call to Action (Preserved) */}
       <section className="cta-section">
         <div className="container">
           <div className="cta-banner">

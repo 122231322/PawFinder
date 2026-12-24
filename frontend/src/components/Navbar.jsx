@@ -1,30 +1,48 @@
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import PawIcon from './PawIcon';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
 const THEMES = [
   { id: 'white', label: 'White' },
-  { id: 'pink', label: 'Pink' },
   { id: 'black', label: 'Black' },
 ];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const themeWrapRef = useRef(null);
 
   const { user, isLoggedIn, logout } = useAuth();
 
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('pawfinder-theme') || 'white';
+    const saved = localStorage.getItem('pawfinder-theme');
+    if (saved === 'black') return 'black';
+    // Migrate previous 'pink' (and default/old 'white') to the renamed 'white' theme
+    return 'white';
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('pawfinder-theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    if (!themeMenuOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (
+        themeWrapRef.current &&
+        !themeWrapRef.current.contains(event.target)
+      ) {
+        setThemeMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [themeMenuOpen]);
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -41,50 +59,28 @@ function Navbar() {
     closeMenu();
   };
 
+  const accountInitial =
+    (user?.name || user?.email || '').trim().charAt(0).toUpperCase() || 'U';
+
   return (
     <header className="navbar">
       <div className="container navbar-inner">
         <div className="navbar-left-group">
           <Link to="/" className="navbar-brand" onClick={closeMenu}>
-            <PawIcon size={20} withCircle circleBg="var(--color-pastel-pink)" />
+            <img
+              src="/assets/pawfinder-paw.png"
+              alt=""
+              aria-hidden="true"
+              className="navbar-paw-img"
+            />
             <span>PawFinder</span>
             <img
-              src={
-                theme === 'white'
-                  ? '/assets/paw-cat.jpg'
-                  : '/assets/cat-paw.png'
-              }
+              src="/assets/paw-cat-clean.png"
               alt=""
               aria-hidden="true"
               className="navbar-cat-deco"
             />
           </Link>
-
-          <div className="navbar-quick-actions">
-            <Link to="/chats" className="navbar-action-pill" onClick={closeMenu}>
-              <img
-                src="/assets/view-chats.png"
-                alt=""
-                aria-hidden="true"
-                className="navbar-action-icon"
-              />
-              <span>Your Chats</span>
-            </Link>
-
-            <Link
-              to="/lost-found"
-              className="navbar-action-pill"
-              onClick={closeMenu}
-            >
-              <img
-                src="/assets/contact-us.png"
-                alt=""
-                aria-hidden="true"
-                className="navbar-action-icon"
-              />
-              <span>Contact Us</span>
-            </Link>
-          </div>
         </div>
 
         <button
@@ -101,7 +97,7 @@ function Navbar() {
           className={`navbar-nav ${menuOpen ? 'is-open' : ''}`}
           aria-label="Main navigation"
         >
-          <ul className="navbar-links">
+          <ul className="navbar-links navbar-main-links">
             <li>
               <NavLink to="/" end className="nav-link" onClick={closeMenu}>
                 Home
@@ -119,50 +115,35 @@ function Navbar() {
                 Lost &amp; Found
               </NavLink>
             </li>
+          </ul>
 
-            {isLoggedIn ? (
-              <>
-                <li className="navbar-user-item">
-                  <span className="navbar-user-name">
-                    Hi, {user.name}!
-                  </span>
-                </li>
+          <span className="navbar-divider" aria-hidden="true" />
 
-                <li>
-                  <button
-                    type="button"
-                    className="nav-link"
-                    onClick={handleLogout}
-                  >
-                    Logout
-                  </button>
-                </li>
-              </>
-            ) : (
-              <>
-                <li>
-                  <NavLink
-                    to="/login"
-                    className="nav-link"
-                    onClick={closeMenu}
-                  >
-                    Login
-                  </NavLink>
-                </li>
+          <div className="navbar-account-group">
+            <NavLink
+              to="/chats"
+              className="nav-link navbar-action-pill"
+              onClick={closeMenu}
+            >
+              <svg
+                className="navbar-action-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <circle cx="8.5" cy="12" r="1" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
+                <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Your Chats</span>
+            </NavLink>
 
-                <li>
-                  <NavLink
-                    to="/register"
-                    className="nav-link nav-link-cta"
-                    onClick={closeMenu}
-                  >
-                    Register
-                  </NavLink>
-                </li>
-              </>
-            )}
-
-            <li className="theme-selector-wrap">
+            <div className="theme-selector-wrap" ref={themeWrapRef}>
               <button
                 type="button"
                 className="theme-trigger-btn"
@@ -184,8 +165,9 @@ function Navbar() {
                       key={item.id}
                       type="button"
                       role="menuitem"
-                      className={`theme-option ${theme === item.id ? 'is-selected' : ''
-                        }`}
+                      className={`theme-option ${
+                        theme === item.id ? 'is-selected' : ''
+                      }`}
                       onClick={() => handleSelectTheme(item.id)}
                     >
                       {item.label}
@@ -193,8 +175,39 @@ function Navbar() {
                   ))}
                 </div>
               )}
-            </li>
-          </ul>
+            </div>
+
+            <span
+              className="navbar-divider navbar-account-divider"
+              aria-hidden="true"
+            />
+
+            {isLoggedIn ? (
+              <div className="navbar-account-area" aria-label="Account controls">
+                <span className="navbar-avatar" aria-hidden="true">
+                  {accountInitial}
+                </span>
+                <div className="navbar-account-text">
+                  <span className="navbar-account-label">Your Account</span>
+                  <button
+                    type="button"
+                    className="navbar-logout-btn"
+                    onClick={handleLogout}
+                  >
+                    Log Out
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <NavLink
+                to="/register"
+                className="nav-link nav-link-cta"
+                onClick={closeMenu}
+              >
+                Sign Up
+              </NavLink>
+            )}
+          </div>
         </nav>
       </div>
     </header>

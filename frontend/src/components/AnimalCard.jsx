@@ -21,12 +21,6 @@ function AnimalCard({ animal, onPreview }) {
           alt={`${animal.name}, ${animal.species}`}
           className="pet-card-image"
         />
-        <img
-          src="/assets/animal-frame.png"
-          alt=""
-          aria-hidden="true"
-          className="pet-card-frame"
-        />
         <span className="pet-card-species">{animal.species}</span>
       </div>
 

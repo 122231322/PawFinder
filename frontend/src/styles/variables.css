@@ -25,12 +25,12 @@
   --color-text-on-primary: #4e3b31;
   --color-paw: var(--color-warm-brown);
 
-  /* Surfaces & Borders */
-  --color-bg: #fffbfc;
-  --color-surface: #ffffff;
-  --color-surface-alt: var(--color-pastel-pink);
-  --color-border: #f2dce8;
-  --color-border-strong: rgba(144, 113, 98, 0.25);
+  /* Surfaces & Borders (White theme — preserves previous Pink theme exactly) */
+  --color-bg: #fff0f7;
+  --color-surface: #fff6fa;
+  --color-surface-alt: #ffd9ef;
+  --color-border: #fcacd1;
+  --color-border-strong: rgba(144, 113, 98, 0.3);
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Georgian', system-ui, -apple-system, sans-serif;
@@ -48,7 +48,8 @@
   --shadow-lg: 0 14px 36px rgba(144, 113, 98, 0.15);
 }
 
-/* Pink Theme */
+/* White Theme (exact appearance of previous Pink theme) */
+[data-theme='white'],
 [data-theme='pink'] {
   --color-bg: #fff0f7;
   --color-surface: #fff6fa;

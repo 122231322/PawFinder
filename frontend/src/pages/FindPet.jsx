@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import AnimalCard from '../components/AnimalCard';
-import AiChatBubble from '../components/AiChatBubble';
 import { fetchPets } from '../utils/petsApi';
 import './FindPet.css';
 
-const CATEGORIES = ['All', 'Dogs', 'Cats', 'Other'];
+const ANIMAL_TYPES = ['All', 'Dog', 'Cat', 'Bird', 'Rabbit', 'Other'];
+const KNOWN_TYPES = new Set(['dog', 'cat', 'bird', 'rabbit']);
 
 function FindPet() {
   const [pets, setPets] = useState([]);
@@ -61,8 +61,12 @@ function FindPet() {
     const query = searchQuery.trim().toLowerCase();
 
     return pets.filter((animal) => {
+      const normalizedSpecies = (animal.species || '').trim().toLowerCase();
       const matchesCategory =
-        selectedCategory === 'All' || animal.category === selectedCategory;
+        selectedCategory === 'All' ||
+        (selectedCategory === 'Other'
+          ? !KNOWN_TYPES.has(normalizedSpecies)
+          : normalizedSpecies === selectedCategory.toLowerCase());
 
       const matchesAge =
         !selectedAge ||
@@ -119,19 +123,25 @@ function FindPet() {
           </p>
         </header>
 
-        <div className="category-pills" role="group" aria-label="Animal categories">
-          {CATEGORIES.map((category) => (
+        <div className="category-pills" role="group" aria-label="Animal types">
+          {ANIMAL_TYPES.map((type) => (
             <button
-              key={category}
+              key={type}
               type="button"
-              className={`category-pill ${selectedCategory === category ? 'is-active' : ''
-                }`}
-              onClick={() => setSelectedCategory(category)}
+              className={`category-pill ${
+                selectedCategory === type ? 'is-active' : ''
+              }`}
+              onClick={() => setSelectedCategory(type)}
             >
-              {category}
+              {type}
             </button>
           ))}
         </div>
+
+        <p className="results-count">
+          Showing <strong>{loading ? '...' : filteredAnimals.length}</strong>{' '}
+          {filteredAnimals.length === 1 ? 'animal' : 'animals'}
+        </p>
 
         <div className="findpet-three-col">
           {/* LEFT SIDEBAR — FILTERS */}
@@ -188,76 +198,8 @@ function FindPet() {
             </div>
           </aside>
 
-          {/* CENTER — ANIMAL GALLERY */}
+          {/* CENTER — ANIMAL LISTINGS */}
           <div className="findpet-main-col">
-            <p className="results-count">
-              Showing <strong>{loading ? '...' : filteredAnimals.length}</strong>{' '}
-              {filteredAnimals.length === 1 ? 'animal' : 'animals'}
-            </p>
-
-            <div className="dreamy-main-panel">
-              <div className="dreamy-top-decor" aria-hidden="true">
-                <svg
-                  className="decor-heart-sm"
-                  viewBox="0 0 24 24"
-                  fill="#ffffff"
-                  stroke="#FCACD1"
-                  strokeWidth="2.2"
-                >
-                  <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
-                </svg>
-
-                <svg
-                  className="decor-wings-center"
-                  viewBox="0 0 180 56"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M72 28C56 12 30 6 14 14c8 6 14 9 22 10-10 3-16 8-18 14 9 2 18 0 26-4-4 6-4 11 0 15 10-2 20-10 28-21z"
-                    fill="#ffffff"
-                    stroke="#FCACD1"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M108 28C124 12 150 6 166 14c-8 6-14 9-22 10 10 3 16 8 18 14-9 2-18 0-26-4 4 6 4 11 0 15-10-2-20-10-28-21z"
-                    fill="#ffffff"
-                    stroke="#FCACD1"
-                    strokeWidth="3"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M90 42s-10-6.5-13.5-12.5c-2.5-4.4.2-10 5.3-10 3 0 5.6 1.7 8.2 4.4 2.6-2.7 5.2-4.4 8.2-4.4 5.1 0 7.8 5.6 5.3 10C100 35.5 90 42 90 42z"
-                    fill="#ffffff"
-                    stroke="#FCACD1"
-                    strokeWidth="3"
-                  />
-                </svg>
-
-                <svg
-                  className="decor-heart-sm"
-                  viewBox="0 0 24 24"
-                  fill="#ffffff"
-                  stroke="#FCACD1"
-                  strokeWidth="2.2"
-                >
-                  <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
-                </svg>
-              </div>
-
-              <div className="dreamy-photo-frame">
-                {!loading && !error && filteredAnimals[0] && (
-                  <img
-                    key={(activePreview || filteredAnimals[0]).id}
-                    src={(activePreview || filteredAnimals[0]).image}
-                    alt={(activePreview || filteredAnimals[0]).name}
-                    className="dreamy-main-photo"
-                  />
-                )}
-              </div>
-            </div>
-
             {loading ? (
               <div className="listings-container">
                 <div className="listings-empty-state">
@@ -322,7 +264,7 @@ function FindPet() {
             )}
           </div>
 
-          {/* RIGHT SIDEBAR — PREVIEW + AI CHAT */}
+          {/* RIGHT SIDEBAR — PREVIEW */}
           <aside className="findpet-sticky-col" aria-live="polite">
             <div className="dreamy-preview-panel">
               {activePreview ? (
@@ -425,10 +367,6 @@ function FindPet() {
                   </p>
                 </div>
               )}
-            </div>
-
-            <div className="findpet-ai-slot">
-              <AiChatBubble />
             </div>
           </aside>
         </div>

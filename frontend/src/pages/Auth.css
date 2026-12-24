@@ -1,6 +1,7 @@
 .auth-section {
   display: flex;
   align-items: center;
+  min-height: calc(100vh - 280px);
 }
 
 .auth-card {

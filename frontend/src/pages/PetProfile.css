@@ -131,6 +131,53 @@
   padding-top: 0.5rem;
 }
 
+.adopt-btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.adopt-heart-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.adopt-heart-particle {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  filter: drop-shadow(0 2px 4px rgba(144, 113, 98, 0.2));
+  animation: adoptHeartPop 0.88s ease-out forwards;
+}
+
+@keyframes adoptHeartPop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--heart-x), var(--heart-y))
+      scale(var(--heart-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adopt-heart-burst {
+    display: none;
+  }
+}
+
 .profile-not-found {
   max-width: 460px;
   margin: 2rem auto;

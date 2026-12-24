@@ -3,6 +3,7 @@ import { AuthProvider } from './context/AuthContext';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import AiChatBubble from './components/AiChatBubble';
 import ProtectedRoute from './components/ProtectedRoute';
 
 import Home from './pages/Home';
@@ -22,7 +23,7 @@ function App() {
       <BrowserRouter>
         <div className="app-layout">
           <Navbar />
-          <main className="app-main">
+          <main className="app-main paw-print-bg">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/pets" element={<FindPet />} />
@@ -47,6 +48,7 @@ function App() {
           </main>
           <Footer />
         </div>
+        <AiChatBubble />
       </BrowserRouter>
     </AuthProvider>
   );
