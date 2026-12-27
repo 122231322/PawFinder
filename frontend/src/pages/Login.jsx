@@ -3,11 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import { loginUser } from '../utils/authApi';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Auth.css';
 
 function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { t } = useLanguage();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -47,15 +49,13 @@ function Login() {
               circleBg="var(--color-pastel-pink)"
               className="auth-paw-badge"
             />
-            <h1>Welcome Back</h1>
-            <p className="auth-subtitle">
-              Sign in to your PawFinder account.
-            </p>
+            <h1>{t('auth.loginTitle')}</h1>
+            <p className="auth-subtitle">{t('auth.loginSubtitle')}</p>
           </div>
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="login-email">Email</label>
+              <label htmlFor="login-email">{t('auth.email')}</label>
               <input
                 id="login-email"
                 type="email"
@@ -68,11 +68,11 @@ function Login() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="login-password">Password</label>
+              <label htmlFor="login-password">{t('auth.password')}</label>
               <input
                 id="login-password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder="••••••••"
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -91,12 +91,12 @@ function Login() {
               className="btn btn-primary auth-submit"
               disabled={loading}
             >
-              {loading ? 'Logging in...' : 'Login'}
+              {loading ? t('common.loading') : t('auth.loginBtn')}
             </button>
           </form>
 
           <p className="auth-footer">
-            Don&apos;t have an account yet? <Link to="/register">Sign up</Link>
+            {t('auth.noAccount')} <Link to="/register">{t('auth.registerBtn')}</Link>
           </p>
         </div>
       </div>

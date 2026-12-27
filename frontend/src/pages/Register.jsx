@@ -3,11 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import { registerUser } from '../utils/authApi';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Auth.css';
 
 function Register() {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { t } = useLanguage();
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -54,19 +56,17 @@ function Register() {
               circleBg="var(--color-pastel-pink)"
               className="auth-paw-badge"
             />
-            <h1>Join PawFinder</h1>
-            <p className="auth-subtitle">
-              Create a new PawFinder account.
-            </p>
+            <h1>{t('auth.registerTitle')}</h1>
+            <p className="auth-subtitle">{t('auth.registerSubtitle')}</p>
           </div>
 
           <form className="auth-form" onSubmit={handleSubmit}>
             <div className="form-group">
-              <label htmlFor="register-name">Full Name</label>
+              <label htmlFor="register-name">{t('auth.name')}</label>
               <input
                 id="register-name"
                 type="text"
-                placeholder="Your name"
+                placeholder={t('auth.name')}
                 autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -76,7 +76,7 @@ function Register() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="register-email">Email</label>
+              <label htmlFor="register-email">{t('auth.email')}</label>
               <input
                 id="register-email"
                 type="email"
@@ -89,11 +89,11 @@ function Register() {
             </div>
 
             <div className="form-group">
-              <label htmlFor="register-password">Password</label>
+              <label htmlFor="register-password">{t('auth.password')}</label>
               <input
                 id="register-password"
                 type="password"
-                placeholder="Create a password"
+                placeholder="••••••••"
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -113,12 +113,12 @@ function Register() {
               className="btn btn-primary auth-submit"
               disabled={loading}
             >
-              {loading ? 'Creating account...' : 'Register'}
+              {loading ? t('common.loading') : t('auth.registerBtn')}
             </button>
           </form>
 
           <p className="auth-footer">
-            Already have an account? <Link to="/login">Log in</Link>
+            {t('auth.hasAccount')} <Link to="/login">{t('auth.loginBtn')}</Link>
           </p>
         </div>
       </div>

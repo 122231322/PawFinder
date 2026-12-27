@@ -4,9 +4,17 @@ import PawIcon from '../components/PawIcon';
 import FavoriteHeartButton from '../components/FavoriteHeartButton';
 import { fetchPets } from '../utils/petsApi';
 import { QUICK_MATCH_QUESTIONS, matchPetsToAnswers } from '../utils/quickMatch';
+import { useLanguage } from '../context/LanguageContext';
 import './QuickMatch.css';
 
 function QuickMatch() {
+  const {
+    t,
+    language,
+    localizeSpecies,
+    localizeAge,
+    localizeLocation,
+  } = useLanguage();
   const [pets, setPets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -51,8 +59,8 @@ function QuickMatch() {
 
   const matches = useMemo(() => {
     if (stage !== 'results') return [];
-    return matchPetsToAnswers(pets, answers);
-  }, [stage, pets, answers]);
+    return matchPetsToAnswers(pets, answers, language);
+  }, [stage, pets, answers, language]);
 
   const handleStartQuiz = () => {
     setAnswers({});
@@ -99,15 +107,15 @@ function QuickMatch() {
         {loading && (
           <div className="qm-card qm-state-card">
             <PawIcon size={34} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>Preparing Quick Match...</h1>
-            <p>Gathering our currently available companions so we can match you thoughtfully.</p>
+            <h1>{t('qm.loadingTitle')}</h1>
+            <p>{t('qm.loadingDesc')}</p>
           </div>
         )}
 
         {!loading && error && (
           <div className="qm-card qm-state-card">
             <PawIcon size={34} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>Could Not Load Pets</h1>
+            <h1>{t('qm.errorTitle')}</h1>
             <p>{error}</p>
             <div className="qm-actions-row">
               <button
@@ -115,10 +123,10 @@ function QuickMatch() {
                 className="btn btn-primary"
                 onClick={() => setRetryCount((c) => c + 1)}
               >
-                Try Again
+                {t('qm.tryAgain')}
               </button>
               <Link to="/pets" className="btn btn-secondary">
-                Browse Find a Pet
+                {t('qm.browseFindPet')}
               </Link>
             </div>
           </div>
@@ -127,17 +135,14 @@ function QuickMatch() {
         {!loading && !error && pets.length === 0 && (
           <div className="qm-card qm-state-card">
             <PawIcon size={34} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>No Adoptable Pets Listed Right Now</h1>
-            <p>
-              Every pet in our current listings has already found a home or is pending adoption.
-              Check back soon or browse our Lost &amp; Found board.
-            </p>
+            <h1>{t('qm.noPetsTitle')}</h1>
+            <p>{t('qm.noPetsDesc')}</p>
             <div className="qm-actions-row">
               <Link to="/pets" className="btn btn-primary">
-                Visit Find a Pet
+                {t('qm.visitFindPet')}
               </Link>
               <Link to="/lost-found" className="btn btn-secondary">
-                Explore Lost &amp; Found
+                {t('qm.exploreLf')}
               </Link>
             </div>
           </div>
@@ -147,37 +152,30 @@ function QuickMatch() {
           <div className="qm-card qm-intro-card qm-animate-in">
             <div className="qm-intro-badge">
               <PawIcon size={18} color="var(--color-bright-pink)" />
-              <span>Quick Match</span>
+              <span>{t('qm.badge')}</span>
             </div>
 
-            <h1>Find a Companion Who Fits Your World</h1>
+            <h1>{t('qm.title')}</h1>
             <p className="qm-intro-lead">
-              Answer {totalQuestions} quick, friendly questions about your home, daily routine, and
-              preferences. We&apos;ll compare your answers against{' '}
-              <strong>{pets.length}</strong>{' '}
-              {pets.length === 1 ? 'pet currently available' : 'pets currently available'} for
-              adoption on PawFinder.
+              {t('qm.lead', { total: totalQuestions, count: pets.length })}
             </p>
 
             <div className="qm-intro-highlights">
               <div className="qm-highlight-pill">
                 <span className="qm-highlight-dot" aria-hidden="true" />
-                <span>Uses real, currently available listings</span>
+                <span>{t('qm.highlight1')}</span>
               </div>
               <div className="qm-highlight-pill">
                 <span className="qm-highlight-dot" aria-hidden="true" />
-                <span>Explains why each companion suits you</span>
+                <span>{t('qm.highlight2')}</span>
               </div>
               <div className="qm-highlight-pill">
                 <span className="qm-highlight-dot" aria-hidden="true" />
-                <span>Takes under a minute</span>
+                <span>{t('qm.highlight3')}</span>
               </div>
             </div>
 
-            <p className="qm-disclaimer">
-              Quick Match is a helpful starting guide based on listing details, not a guarantee—meeting
-              and chatting with a caregiver is always the best next step.
-            </p>
+            <p className="qm-disclaimer">{t('qm.disclaimer')}</p>
 
             <div className="qm-actions-row">
               <button
@@ -185,10 +183,10 @@ function QuickMatch() {
                 className="btn btn-primary qm-start-btn"
                 onClick={handleStartQuiz}
               >
-                Start Quick Match
+                {t('qm.startBtn')}
               </button>
               <Link to="/pets" className="btn btn-secondary">
-                Browse All Pets Instead
+                {t('qm.browseAllBtn')}
               </Link>
             </div>
           </div>
@@ -197,9 +195,16 @@ function QuickMatch() {
         {!loading && !error && pets.length > 0 && stage === 'quiz' && activeQuestion && (
           <div key={activeQuestion.id} className="qm-card qm-quiz-card qm-animate-in">
             <div className="qm-progress-header">
-              <span className="qm-step-pill">{activeQuestion.stepTitle}</span>
+              <span className="qm-step-pill">
+                {language === 'ka' && activeQuestion.stepTitleKa
+                  ? activeQuestion.stepTitleKa
+                  : activeQuestion.stepTitle}
+              </span>
               <span className="qm-step-counter">
-                Question {currentStep + 1} of {totalQuestions}
+                {t('qm.questionOf', {
+                  current: currentStep + 1,
+                  total: totalQuestions,
+                })}
               </span>
             </div>
 
@@ -218,8 +223,16 @@ function QuickMatch() {
             </div>
 
             <div className="qm-question-body">
-              <h1>{activeQuestion.question}</h1>
-              <p className="qm-question-subtitle">{activeQuestion.subtitle}</p>
+              <h1>
+                {language === 'ka' && activeQuestion.questionKa
+                  ? activeQuestion.questionKa
+                  : activeQuestion.question}
+              </h1>
+              <p className="qm-question-subtitle">
+                {language === 'ka' && activeQuestion.subtitleKa
+                  ? activeQuestion.subtitleKa
+                  : activeQuestion.subtitle}
+              </p>
 
               <div className="qm-options-grid" role="radiogroup" aria-label={activeQuestion.question}>
                 {activeQuestion.options.map((option) => {
@@ -235,8 +248,16 @@ function QuickMatch() {
                     >
                       <span className="qm-option-radio" aria-hidden="true" />
                       <span className="qm-option-text">
-                        <strong>{option.label}</strong>
-                        <span>{option.hint}</span>
+                        <strong>
+                          {language === 'ka' && option.labelKa
+                            ? option.labelKa
+                            : option.label}
+                        </strong>
+                        <span>
+                          {language === 'ka' && option.hintKa
+                            ? option.hintKa
+                            : option.hint}
+                        </span>
                       </span>
                     </button>
                   );
@@ -250,7 +271,7 @@ function QuickMatch() {
                 className="btn btn-secondary"
                 onClick={handleBack}
               >
-                {currentStep === 0 ? 'Back to Intro' : 'Previous'}
+                {currentStep === 0 ? t('qm.backIntro') : t('qm.prevBtn')}
               </button>
 
               <button
@@ -259,7 +280,9 @@ function QuickMatch() {
                 disabled={!selectedValue}
                 onClick={handleNext}
               >
-                {currentStep === totalQuestions - 1 ? 'See My Matches' : 'Next Question'}
+                {currentStep === totalQuestions - 1
+                  ? t('qm.seeResults')
+                  : t('qm.nextBtn')}
               </button>
             </div>
           </div>
@@ -272,13 +295,10 @@ function QuickMatch() {
                 <header className="qm-results-header">
                   <div className="qm-intro-badge">
                     <PawIcon size={18} color="var(--color-bright-pink)" />
-                    <span>Quick Match Results</span>
+                    <span>{t('qm.resultsBadge')}</span>
                   </div>
-                  <h1>Your PawFinder match is {topMatch.pet.name}!</h1>
-                  <p>
-                    Based on your lifestyle and preferences, here are the most compatible available
-                    companions right now.
-                  </p>
+                  <h1>{t('qm.resultsTitle', { name: topMatch.pet.name })}</h1>
+                  <p>{t('qm.resultsSubtitle')}</p>
                 </header>
 
                 <article className="qm-card qm-top-match-card">
@@ -295,12 +315,15 @@ function QuickMatch() {
                   <div className="qm-top-match-body">
                     <div className="qm-pet-heading">
                       <div>
-                        <span className="qm-species-tag">{topMatch.pet.species}</span>
+                        <span className="qm-species-tag">
+                          {localizeSpecies(topMatch.pet.species)}
+                        </span>
                         <h2>{topMatch.pet.name}</h2>
                       </div>
                       <span className="qm-pet-submeta">
-                        {topMatch.pet.breed || topMatch.pet.species} • {topMatch.pet.age} •{' '}
-                        {topMatch.pet.location}
+                        {topMatch.pet.breed || localizeSpecies(topMatch.pet.species)} •{' '}
+                        {localizeAge(topMatch.pet.age)} •{' '}
+                        {localizeLocation(topMatch.pet.location)}
                       </span>
                     </div>
 
@@ -315,7 +338,7 @@ function QuickMatch() {
                     )}
 
                     <div className="qm-reasons-box">
-                      <h3>Why {topMatch.pet.name} fits you</h3>
+                      <h3>{t('qm.whyFits', { name: topMatch.pet.name })}</h3>
                       <ul>
                         {topMatch.reasons.map((reason) => (
                           <li key={reason}>{reason}</li>
@@ -327,14 +350,14 @@ function QuickMatch() {
 
                     <div className="qm-actions-row">
                       <Link to={`/pets/${topMatch.pet.id}`} className="btn btn-primary">
-                        Meet {topMatch.pet.name} &amp; Adopt
+                        {t('qm.meetAdopt', { name: topMatch.pet.name })}
                       </Link>
                       <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={handleRetake}
                       >
-                        Retake Quiz
+                        {t('qm.retakeBtn')}
                       </button>
                     </div>
                   </div>
@@ -342,7 +365,7 @@ function QuickMatch() {
 
                 {secondaryMatches.length > 0 && (
                   <div className="qm-more-section">
-                    <h2 className="qm-more-title">More Great Matches for You</h2>
+                    <h2 className="qm-more-title">{t('qm.moreMatches')}</h2>
                     <div className="qm-more-grid">
                       {secondaryMatches.map(({ pet, fitLabel, reasons }) => (
                         <article key={pet.id} className="qm-card qm-secondary-card">
@@ -360,10 +383,12 @@ function QuickMatch() {
                             <div className="qm-secondary-head">
                               <h3>{pet.name}</h3>
                               <span>
-                                {pet.species} • {pet.age}
+                                {localizeSpecies(pet.species)} • {localizeAge(pet.age)}
                               </span>
                             </div>
-                            <p className="qm-secondary-loc">{pet.location}</p>
+                            <p className="qm-secondary-loc">
+                              {localizeLocation(pet.location)}
+                            </p>
 
                             <ul className="qm-secondary-reasons">
                               {reasons.map((reason) => (
@@ -375,7 +400,7 @@ function QuickMatch() {
                               to={`/pets/${pet.id}`}
                               className="btn btn-secondary qm-secondary-btn"
                             >
-                              View {pet.name}&apos;s Listing
+                              {t('qm.viewListing', { name: pet.name })}
                             </Link>
                           </div>
                         </article>
@@ -385,36 +410,27 @@ function QuickMatch() {
                 )}
 
                 <div className="qm-results-footer">
-                  <p className="qm-disclaimer">
-                    Compatibility suggestions are a helpful guide based on available listing details,
-                    not a guarantee. Open any listing to view full details and connect with the caregiver.
-                  </p>
+                  <p className="qm-disclaimer">{t('qm.resultsDisclaimer')}</p>
                   <Link to="/pets" className="btn btn-secondary">
-                    Explore All Available Pets
+                    {t('qm.exploreAllBtn')}
                   </Link>
                 </div>
               </>
             ) : (
               <div className="qm-card qm-state-card">
                 <PawIcon size={34} withCircle circleBg="var(--color-pastel-pink)" />
-                <h1>No Close Match Found Right Now</h1>
-                <p>
-                  None of our currently available listings closely matched every preference you
-                  selected—for example, species or energy level. That doesn&apos;t mean you
-                  can&apos;t adopt a wonderful pet! Many companions thrive once you meet them in
-                  person, so feel free to explore all {pets.length} available pets or try different
-                  answers.
-                </p>
+                <h1>{t('qm.noCloseTitle')}</h1>
+                <p>{t('qm.noCloseDesc', { count: pets.length })}</p>
                 <div className="qm-actions-row">
                   <Link to="/pets" className="btn btn-primary">
-                    Explore All Available Pets
+                    {t('qm.exploreAllBtn')}
                   </Link>
                   <button
                     type="button"
                     className="btn btn-secondary"
                     onClick={handleRetake}
                   >
-                    Retake Quiz
+                    {t('qm.retakeBtn')}
                   </button>
                 </div>
               </div>

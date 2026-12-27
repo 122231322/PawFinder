@@ -3,12 +3,20 @@ import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import AnimalCard from '../components/AnimalCard';
 import { fetchPets } from '../utils/petsApi';
+import { useLanguage } from '../context/LanguageContext';
 import './FindPet.css';
 
 const ANIMAL_TYPES = ['All', 'Dog', 'Cat', 'Bird', 'Rabbit', 'Other'];
 const KNOWN_TYPES = new Set(['dog', 'cat', 'bird', 'rabbit']);
 
 function FindPet() {
+  const {
+    t,
+    localizeSpecies,
+    localizeGender,
+    localizeLocation,
+    localizeAge,
+  } = useLanguage();
   const [pets, setPets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -115,23 +123,19 @@ function FindPet() {
         <header className="page-header">
           <div className="find-pet-title-row">
             <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>Find a Pet</h1>
+            <h1>{t('findPet.title')}</h1>
           </div>
-          <p>
-            Discover wonderful animals waiting for loving homes. Filter by
-            category, age, or location to meet your future best friend.
-          </p>
+          <p>{t('findPet.subtitle')}</p>
           <div className="findpet-quickmatch-callout">
             <p className="findpet-quickmatch-text">
-              Not sure who to pick? Take our Quick Match quiz and find a furry
-              friend who fits your lifestyle!
+              {t('findPet.quickMatchPrompt')}
             </p>
             <Link
               to="/quick-match"
               className="btn btn-primary findpet-quickmatch-btn"
             >
               <PawIcon size={17} color="currentColor" />
-              <span>Take Quick Match</span>
+              <span>{t('findPet.quickMatchBtn')}</span>
             </Link>
           </div>
         </header>
@@ -146,14 +150,17 @@ function FindPet() {
               }`}
               onClick={() => setSelectedCategory(type)}
             >
-              {type}
+              {t(`findPet.cat${type}`)}
             </button>
           ))}
         </div>
 
         <p className="results-count">
-          Showing <strong>{loading ? '...' : filteredAnimals.length}</strong>{' '}
-          {filteredAnimals.length === 1 ? 'animal' : 'animals'}
+          {t('findPet.showingPrefix')}{' '}
+          <strong>{loading ? '...' : filteredAnimals.length}</strong>{' '}
+          {filteredAnimals.length === 1
+            ? t('findPet.animalSingular')
+            : t('findPet.animalPlural')}
         </p>
 
         <div className="findpet-three-col">
@@ -161,41 +168,41 @@ function FindPet() {
           <aside className="findpet-left-sidebar" aria-label="Search and filter pets">
             <div className="filter-sidebar-card">
               <div className="filter-field">
-                <label htmlFor="pet-search">Search</label>
+                <label htmlFor="pet-search">{t('findPet.searchLabel')}</label>
                 <input
                   id="pet-search"
                   type="text"
-                  placeholder="Name, breed, location..."
+                  placeholder={t('findPet.searchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
 
               <div className="filter-field">
-                <label htmlFor="pet-age">Age</label>
+                <label htmlFor="pet-age">{t('findPet.ageLabel')}</label>
                 <select
                   id="pet-age"
                   value={selectedAge}
                   onChange={(e) => setSelectedAge(e.target.value)}
                 >
-                  <option value="">Any Age</option>
-                  <option value="young">Young</option>
-                  <option value="adult">Adult</option>
-                  <option value="senior">Senior</option>
+                  <option value="">{t('findPet.anyAge')}</option>
+                  <option value="young">{t('findPet.ageYoung')}</option>
+                  <option value="adult">{t('findPet.ageAdult')}</option>
+                  <option value="senior">{t('findPet.ageSenior')}</option>
                 </select>
               </div>
 
               <div className="filter-field">
-                <label htmlFor="pet-location">Location</label>
+                <label htmlFor="pet-location">{t('findPet.locationLabel')}</label>
                 <select
                   id="pet-location"
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
                 >
-                  <option value="">All Locations</option>
+                  <option value="">{t('findPet.allLocations')}</option>
                   {locations.map((loc) => (
                     <option key={loc} value={loc}>
-                      {loc}
+                      {localizeLocation(loc)}
                     </option>
                   ))}
                 </select>
@@ -206,7 +213,7 @@ function FindPet() {
                 className="btn btn-secondary filter-reset-btn"
                 onClick={resetFilters}
               >
-                Reset
+                {t('findPet.reset')}
               </button>
             </div>
           </aside>
@@ -216,21 +223,21 @@ function FindPet() {
             {loading ? (
               <div className="listings-container">
                 <div className="listings-empty-state">
-                  <h2>Loading lovely pets...</h2>
-                  <p>Please wait while we find animals looking for a home.</p>
+                  <h2>{t('findPet.loadingTitle')}</h2>
+                  <p>{t('findPet.loadingDesc')}</p>
                 </div>
               </div>
             ) : error ? (
               <div className="listings-container">
                 <div className="listings-empty-state">
-                  <h2>Couldn't Load Pets</h2>
+                  <h2>{t('findPet.errorTitle')}</h2>
                   <p>{error}</p>
                   <button
                     type="button"
                     className="btn btn-primary"
                     onClick={() => setRetryCount((count) => count + 1)}
                   >
-                    Try Again
+                    {t('home.newsTryAgain')}
                   </button>
                 </div>
               </div>
@@ -255,13 +262,13 @@ function FindPet() {
                   />
                   <h2>
                     {pets.length === 0
-                      ? 'No Pets Available Yet'
-                      : 'No Matching Pets Found'}
+                      ? t('findPet.emptyNoPetsTitle')
+                      : t('findPet.emptyTitle')}
                   </h2>
                   <p>
                     {pets.length === 0
-                      ? 'New animals looking for loving homes will appear here.'
-                      : 'Try adjusting your search or filters to see more animals waiting for a home.'}
+                      ? t('findPet.emptyNoPetsDesc')
+                      : t('findPet.emptyDesc')}
                   </p>
                   {pets.length > 0 && (
                     <button
@@ -269,7 +276,7 @@ function FindPet() {
                       className="btn btn-primary"
                       onClick={resetFilters}
                     >
-                      Reset Filters
+                      {t('findPet.resetFilters')}
                     </button>
                   )}
                 </div>
@@ -290,7 +297,7 @@ function FindPet() {
                     />
 
                     <span className="preview-species">
-                      {activePreview.species}
+                      {localizeSpecies(activePreview.species)}
                     </span>
 
                     {previewImages.length > 1 && (
@@ -340,21 +347,21 @@ function FindPet() {
                   <div className="preview-info">
                     <h3>{activePreview.name}</h3>
                     <p className="preview-breed">
-                      {activePreview.breed || activePreview.species}
+                      {activePreview.breed || localizeSpecies(activePreview.species)}
                     </p>
 
                     <dl className="preview-details-grid">
                       <div>
-                        <dt>Age</dt>
-                        <dd>{activePreview.age}</dd>
+                        <dt>{t('common.age')}</dt>
+                        <dd>{localizeAge(activePreview.age)}</dd>
                       </div>
                       <div>
-                        <dt>Gender</dt>
-                        <dd>{activePreview.gender}</dd>
+                        <dt>{t('common.gender')}</dt>
+                        <dd>{localizeGender(activePreview.gender)}</dd>
                       </div>
                       <div>
-                        <dt>Location</dt>
-                        <dd>{activePreview.location}</dd>
+                        <dt>{t('common.location')}</dt>
+                        <dd>{localizeLocation(activePreview.location)}</dd>
                       </div>
                     </dl>
                   </div>
@@ -363,7 +370,7 @@ function FindPet() {
                     to={`/pets/${activePreview.id}`}
                     className="btn btn-primary preview-btn"
                   >
-                    View Full Profile
+                    {t('findPet.viewFullProfile')}
                   </Link>
                 </div>
               ) : (
@@ -373,11 +380,8 @@ function FindPet() {
                     withCircle
                     circleBg="var(--color-surface)"
                   />
-                  <h3>Pet Preview</h3>
-                  <p>
-                    Hover over any animal card to preview their photos and
-                    details.
-                  </p>
+                  <h3>{t('findPet.previewWelcomeTitle')}</h3>
+                  <p>{t('findPet.previewWelcomeDesc')}</p>
                 </div>
               )}
             </div>

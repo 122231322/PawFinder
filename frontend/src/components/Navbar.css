@@ -76,6 +76,12 @@
   gap: 0.5rem;
 }
 
+.navbar-utility-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .navbar-account-divider {
   margin: 0 0.45rem;
   height: 30px;
@@ -398,6 +404,28 @@
   background-color: var(--color-surface-alt);
 }
 
+/* Compact spacing in Georgian mode so desktop nav fits without overflow */
+html[lang='ka'] .navbar-nav {
+  gap: 0.45rem;
+}
+
+html[lang='ka'] .navbar-links {
+  gap: 0.25rem;
+}
+
+html[lang='ka'] .nav-link {
+  padding: 0.45rem 0.72rem;
+  font-size: 0.86rem;
+}
+
+html[lang='ka'] .navbar-action-pill {
+  padding: 0.38rem 0.7rem;
+}
+
+html[lang='ka'] .navbar-account-divider {
+  margin: 0 0.2rem;
+}
+
 @media (max-width: 920px) {
   .navbar-toggle {
     display: inline-flex;
@@ -420,6 +448,8 @@
 
   .navbar-nav.is-open {
     display: flex;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
   }
 
   .navbar-links {
@@ -452,6 +482,14 @@
   .navbar-settings-btn {
     align-self: center;
     margin-left: 0;
+  }
+
+  .navbar-utility-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-top: 0.25rem;
   }
 
   .nav-link {

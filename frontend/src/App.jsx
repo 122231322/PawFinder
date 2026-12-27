@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritesProvider } from './context/FavoritesContext';
+import { LanguageProvider } from './context/LanguageContext';
 import {
   applyCustomCursor,
   getCustomCursorEnabled,
@@ -32,9 +33,10 @@ function App() {
   }, []);
 
   return (
-    <AuthProvider>
-      <FavoritesProvider>
-        <BrowserRouter>
+    <LanguageProvider>
+      <AuthProvider>
+        <FavoritesProvider>
+          <BrowserRouter>
         <div className="app-layout">
           <Navbar />
           <main className="app-main paw-print-bg">
@@ -68,8 +70,9 @@ function App() {
         </div>
         <AiChatBubble />
         </BrowserRouter>
-      </FavoritesProvider>
-    </AuthProvider>
+        </FavoritesProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 

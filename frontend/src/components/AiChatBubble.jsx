@@ -1,19 +1,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { sendAIMessage } from '../utils/aiApi';
+import { useLanguage } from '../context/LanguageContext';
 import './AiChatBubble.css';
 
-const INITIAL_MESSAGES = [
-  {
-    id: 1,
-    sender: 'assistant',
-    text: "Hi! I'm the PawFinder assistant. Ask me anything about adopting or finding a pet!",
-  },
-];
-
 function AiChatBubble() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
@@ -51,8 +45,7 @@ function AiChatBubble() {
         {
           id: Date.now() + 1,
           sender: 'assistant',
-          text:
-            error.message || 'Sorry! Something went wrong. Please try again.',
+          text: error.message || t('ai.error'),
         },
       ]);
     } finally {
@@ -78,14 +71,14 @@ function AiChatBubble() {
                   className="ai-header-robot"
                 />
               </span>
-              <span className="ai-chat-title">PawFinder Assistant</span>
+              <span className="ai-chat-title">{t('ai.title')}</span>
             </div>
 
             <button
               type="button"
               className="ai-close-btn"
               onClick={() => setIsOpen(false)}
-              aria-label="Close AI chat"
+              aria-label={t('ai.closeAria')}
             >
               <svg
                 className="ai-close-icon"
@@ -102,6 +95,8 @@ function AiChatBubble() {
           </header>
 
           <div className="ai-response-area" aria-live="polite">
+            <div className="ai-msg ai-msg-assistant">{t('ai.welcome')}</div>
+
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -114,9 +109,7 @@ function AiChatBubble() {
             ))}
 
             {isLoading && (
-              <div className="ai-msg ai-msg-assistant">
-                PawFinder is thinking...
-              </div>
+              <div className="ai-msg ai-msg-assistant">{t('ai.thinking')}</div>
             )}
             <div ref={messagesEndRef} />
           </div>
@@ -125,19 +118,19 @@ function AiChatBubble() {
             <input
               type="text"
               className="ai-text-input"
-              placeholder={isLoading ? 'Thinking...' : 'Type your message...'}
+              placeholder={isLoading ? t('ai.thinking') : t('ai.placeholder')}
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              aria-label="Type your message"
+              aria-label={t('ai.placeholder')}
               disabled={isLoading}
             />
             <button
               type="submit"
               className="ai-send-btn"
               disabled={isLoading || !inputValue.trim()}
-              aria-label="Send message"
+              aria-label={t('ai.send')}
             >
-              Send
+              {t('ai.send')}
             </button>
           </form>
         </div>
@@ -146,8 +139,8 @@ function AiChatBubble() {
           type="button"
           className="ai-fab-button"
           onClick={() => setIsOpen(true)}
-          aria-label="Open PawFinder AI Assistant"
-          title="Ask PawFinder Assistant"
+          aria-label={t('ai.openAria')}
+          title={t('ai.openAria')}
         >
           <img
             src="/assets/pawfinder-robot.png"

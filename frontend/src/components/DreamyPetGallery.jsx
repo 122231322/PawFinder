@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import PawIcon from './PawIcon';
+import { useLanguage } from '../context/LanguageContext';
 import './DreamyPetGallery.css';
 
 function DreamyPetGallery({ featuredAnimal, previewAnimal }) {
+  const { t } = useLanguage();
   const mainPhotoAnimal = previewAnimal || featuredAnimal;
 
   return (
@@ -108,7 +110,7 @@ function DreamyPetGallery({ featuredAnimal, previewAnimal }) {
                 to={`/pets/${previewAnimal.id}`}
                 className="btn btn-primary preview-btn"
               >
-                View Full Profile
+                {t('common.viewProfile')}
               </Link>
             </div>
           ) : (
@@ -119,11 +121,8 @@ function DreamyPetGallery({ featuredAnimal, previewAnimal }) {
                 circleBg="var(--color-surface)"
                 className="preview-welcome-paw"
               />
-              <h3>Pet Preview</h3>
-              <p>
-                Hover over any animal card below to preview their photo and
-                details.
-              </p>
+              <h3>{t('findPet.previewWelcomeTitle')}</h3>
+              <p>{t('findPet.previewWelcomeDesc')}</p>
             </div>
           )}
         </aside>

@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import FavoriteHeartButton from './FavoriteHeartButton';
 import SharePetButton from './SharePetButton';
+import { useLanguage } from '../context/LanguageContext';
 import './AnimalCard.css';
 
 function AnimalCard({ animal, onPreview }) {
+  const { t, localizeSpecies, localizeGender, localizeLocation, localizeAge } =
+    useLanguage();
   const handlePreview = () => {
     if (onPreview) {
       onPreview(animal);
@@ -23,7 +26,7 @@ function AnimalCard({ animal, onPreview }) {
           alt={`${animal.name}, ${animal.species}`}
           className="pet-card-image"
         />
-        <span className="pet-card-species">{animal.species}</span>
+        <span className="pet-card-species">{localizeSpecies(animal.species)}</span>
         <SharePetButton pet={animal} variant="icon" />
         <FavoriteHeartButton pet={animal} />
       </div>
@@ -33,16 +36,16 @@ function AnimalCard({ animal, onPreview }) {
 
         <dl className="pet-card-meta">
           <div className="pet-meta-row">
-            <dt>Age</dt>
-            <dd>{animal.age}</dd>
+            <dt>{t('common.age')}</dt>
+            <dd>{localizeAge(animal.age)}</dd>
           </div>
           <div className="pet-meta-row">
-            <dt>Gender</dt>
-            <dd>{animal.gender}</dd>
+            <dt>{t('common.gender')}</dt>
+            <dd>{localizeGender(animal.gender)}</dd>
           </div>
           <div className="pet-meta-row">
-            <dt>Location</dt>
-            <dd>{animal.location}</dd>
+            <dt>{t('common.location')}</dt>
+            <dd>{localizeLocation(animal.location)}</dd>
           </div>
         </dl>
 
@@ -53,7 +56,7 @@ function AnimalCard({ animal, onPreview }) {
             aria-hidden="true"
             className="btn-paw-sticker"
           />
-          <span>Meet {animal.name}</span>
+          <span>{t('common.meet', { name: animal.name })}</span>
         </Link>
       </div>
     </article>

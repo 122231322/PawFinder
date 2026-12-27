@@ -1,6 +1,13 @@
-.settings-card {
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
   max-width: 620px;
   margin: 0 auto;
+}
+
+.settings-card {
+  width: 100%;
   background-color: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -100,5 +107,72 @@
 
   .settings-row {
     gap: 1rem;
+  }
+}
+
+/* EN / GE Language Switch */
+.lang-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 76px;
+  height: 32px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #FCACD1;
+  background-color: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-switch-option {
+  position: relative;
+  z-index: 2;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+  color: #4e3b31;
+  transition: color 0.2s ease;
+}
+
+.lang-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: var(--radius-pill);
+  background-color: #FCACD1;
+  z-index: 1;
+  transition: transform 0.2s ease;
+}
+
+.lang-switch.is-ka .lang-switch-thumb {
+  transform: translateX(100%);
+}
+
+[data-theme='black'] .lang-switch {
+  background-color: #111111;
+  border-color: #FCACD1;
+}
+
+[data-theme='black'] .lang-switch-option {
+  color: #ffffff;
+}
+
+[data-theme='black'] .lang-switch.is-en .lang-switch-en,
+[data-theme='black'] .lang-switch.is-ka .lang-switch-ge {
+  color: #111111;
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 768px) {
+  .settings-cursor-card {
+    display: none;
   }
 }

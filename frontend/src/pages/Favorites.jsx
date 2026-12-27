@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useFavorites } from '../context/FavoritesContext';
+import { useLanguage } from '../context/LanguageContext';
 import FavoriteHeartButton from '../components/FavoriteHeartButton';
 import PawIcon from '../components/PawIcon';
 import './Favorites.css';
@@ -9,6 +10,13 @@ import './Favorites.css';
 function Favorites() {
   const { isLoggedIn, isAuthLoading } = useAuth();
   const { favoritePets, loading, removeMultiple } = useFavorites();
+  const {
+    t,
+    localizeSpecies,
+    localizeGender,
+    localizeLocation,
+    localizeAge,
+  } = useLanguage();
   const navigate = useNavigate();
 
   const [selectionMode, setSelectionMode] = useState(false);
@@ -69,8 +77,7 @@ function Favorites() {
         <div className="container">
           <div className="favorites-state-card">
             <PawIcon size={28} withCircle circleBg="var(--color-pastel-pink)" />
-            <h2>Loading Favorites...</h2>
-            <p>Checking your saved pets.</p>
+            <h2>{t('common.loading')}</h2>
           </div>
         </div>
       </section>
@@ -87,17 +94,14 @@ function Favorites() {
                 <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
               </svg>
             </div>
-            <h1>Save Your Favorite Pets</h1>
-            <p>
-              Log in or create an account to save your favorite companions and
-              access them from any device.
-            </p>
+            <h1>{t('favorites.loginTitle')}</h1>
+            <p>{t('favorites.loginDesc')}</p>
             <div className="favorites-state-actions">
               <Link to="/login" className="btn btn-primary">
-                Log In
+                {t('auth.loginBtn')}
               </Link>
               <Link to="/register" className="btn btn-secondary">
-                Sign Up
+                {t('auth.registerBtn')}
               </Link>
             </div>
           </div>
@@ -113,12 +117,9 @@ function Favorites() {
           <div className="favorites-header-text">
             <div className="favorites-title-row">
               <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-              <h1>Your Favorites</h1>
+              <h1>{t('favorites.title')}</h1>
             </div>
-            <p>
-              Pets you have saved for adoption. Come back anytime to meet or
-              chat about them.
-            </p>
+            <p>{t('favorites.subtitle')}</p>
           </div>
 
           {favoritePets.length > 0 && (
@@ -129,19 +130,21 @@ function Favorites() {
                   className="btn btn-secondary favorites-select-btn"
                   onClick={enterSelectionMode}
                 >
-                  Select
+                  {t('favorites.selectMode')}
                 </button>
               ) : (
                 <div className="favorites-selection-controls">
                   <span className="favorites-selected-count">
-                    {selectedIds.size} selected
+                    {t('favorites.selectedCount', { count: selectedIds.size })}
                   </span>
                   <button
                     type="button"
                     className="btn btn-secondary favorites-control-btn"
                     onClick={handleSelectAll}
                   >
-                    {allSelected ? 'Deselect All' : 'Select All'}
+                    {allSelected
+                      ? t('favorites.deselectAll')
+                      : t('favorites.selectAll')}
                   </button>
                   <button
                     type="button"
@@ -149,14 +152,14 @@ function Favorites() {
                     disabled={selectedIds.size === 0}
                     onClick={() => setShowConfirmModal(true)}
                   >
-                    Remove Selected
+                    {t('favorites.removeSelected')}
                   </button>
                   <button
                     type="button"
                     className="btn btn-secondary favorites-control-btn"
                     onClick={exitSelectionMode}
                   >
-                    Cancel
+                    {t('common.cancel')}
                   </button>
                 </div>
               )}
@@ -167,8 +170,8 @@ function Favorites() {
         {loading ? (
           <div className="favorites-state-card">
             <PawIcon size={28} withCircle circleBg="var(--color-pastel-pink)" />
-            <h2>Loading your favorites...</h2>
-            <p>Fetching your saved pets.</p>
+            <h2>{t('favorites.loadingTitle')}</h2>
+            <p>{t('favorites.loadingDesc')}</p>
           </div>
         ) : favoritePets.length === 0 ? (
           <div className="favorites-state-card">
@@ -184,12 +187,10 @@ function Favorites() {
                 <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
               </svg>
             </div>
-            <h2>You haven&apos;t found your favorites yet!</h2>
-            <p>
-              Tap the heart icon on any pet listing to save them here for later.
-            </p>
+            <h2>{t('favorites.emptyTitle')}</h2>
+            <p>{t('favorites.emptyDesc')}</p>
             <Link to="/pets" className="btn btn-primary">
-              Find a Pet
+              {t('favorites.browseBtn')}
             </Link>
           </div>
         ) : (
@@ -214,7 +215,9 @@ function Favorites() {
                       alt={`${pet.name}, ${pet.species}`}
                       className="pet-card-image"
                     />
-                    <span className="pet-card-species">{pet.species}</span>
+                    <span className="pet-card-species">
+                      {localizeSpecies(pet.species)}
+                    </span>
 
                     {selectionMode ? (
                       <label
@@ -240,16 +243,16 @@ function Favorites() {
 
                     <dl className="pet-card-meta">
                       <div className="pet-meta-row">
-                        <dt>Age</dt>
-                        <dd>{pet.age}</dd>
+                        <dt>{t('common.age')}</dt>
+                        <dd>{localizeAge(pet.age)}</dd>
                       </div>
                       <div className="pet-meta-row">
-                        <dt>Gender</dt>
-                        <dd>{pet.gender || 'Unknown'}</dd>
+                        <dt>{t('common.gender')}</dt>
+                        <dd>{localizeGender(pet.gender)}</dd>
                       </div>
                       <div className="pet-meta-row">
-                        <dt>Location</dt>
-                        <dd>{pet.location}</dd>
+                        <dt>{t('common.location')}</dt>
+                        <dd>{localizeLocation(pet.location)}</dd>
                       </div>
                     </dl>
 
@@ -267,7 +270,7 @@ function Favorites() {
                           aria-hidden="true"
                           className="btn-paw-sticker"
                         />
-                        <span>Adopt {pet.name}</span>
+                        <span>{t('common.adopt', { name: pet.name })}</span>
                       </Link>
                       <button
                         type="button"
@@ -288,7 +291,7 @@ function Favorites() {
                           aria-hidden="true"
                           className="favorites-chat-sticker"
                         />
-                        <span>Chat</span>
+                        <span>{t('favorites.chatBtn')}</span>
                       </button>
                     </div>
                   </div>
@@ -307,11 +310,8 @@ function Favorites() {
           aria-labelledby="favorites-confirm-title"
         >
           <div className="favorites-modal">
-            <h2 id="favorites-confirm-title">Remove Selected Favorites?</h2>
-            <p>
-              Are you sure you want to remove {selectedIds.size}{' '}
-              {selectedIds.size === 1 ? 'pet' : 'pets'} from your favorites?
-            </p>
+            <h2 id="favorites-confirm-title">{t('favorites.modalTitle')}</h2>
+            <p>{t('favorites.modalDesc', { count: selectedIds.size })}</p>
             <div className="favorites-modal-actions">
               <button
                 type="button"
@@ -319,7 +319,7 @@ function Favorites() {
                 onClick={() => setShowConfirmModal(false)}
                 disabled={removing}
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="button"
@@ -327,7 +327,7 @@ function Favorites() {
                 onClick={handleConfirmRemove}
                 disabled={removing}
               >
-                {removing ? 'Removing...' : 'Remove'}
+                {removing ? t('favorites.removing') : t('favorites.remove')}
               </button>
             </div>
           </div>

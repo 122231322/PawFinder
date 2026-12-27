@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import SharePetButton from '../components/SharePetButton';
 import { fetchPetById } from '../utils/petsApi';
+import { useLanguage } from '../context/LanguageContext';
 import './PetProfile.css';
 
 const HEART_OFFSETS = [
@@ -15,6 +16,13 @@ const HEART_OFFSETS = [
 
 function PetProfile() {
   const { id } = useParams();
+  const {
+    t,
+    localizeSpecies,
+    localizeGender,
+    localizeLocation,
+    localizeAge,
+  } = useLanguage();
 
   const [animal, setAnimal] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -79,8 +87,7 @@ function PetProfile() {
       <section className="page-section">
         <div className="container">
           <div className="profile-not-found">
-            <h1>Loading Pet Profile...</h1>
-            <p>Please wait while we fetch this lovely animal's information.</p>
+            <h1>{t('common.loading')}</h1>
           </div>
         </div>
       </section>
@@ -93,12 +100,10 @@ function PetProfile() {
         <div className="container">
           <div className="profile-not-found">
             <PawIcon size={28} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>{error === 'Pet not found.' ? 'Pet Not Found' : 'Something Went Wrong'}</h1>
-            <p>
-              {error || "We couldn't find the animal profile you were looking for."}
-            </p>
+            <h1>{t('petProfile.notFoundTitle')}</h1>
+            <p>{error || t('petProfile.notFoundDesc')}</p>
             <Link to="/pets" className="btn btn-primary">
-              Back to Find a Pet
+              {t('petProfile.back')}
             </Link>
           </div>
         </div>
@@ -111,7 +116,7 @@ function PetProfile() {
       <div className="container">
         <div className="profile-back-row">
           <Link to="/pets" className="profile-back-link">
-            ← Back to Find a Pet
+            ← {t('petProfile.back')}
           </Link>
         </div>
 
@@ -126,7 +131,9 @@ function PetProfile() {
 
           <div className="profile-details">
             <div className="profile-header">
-              <span className="profile-species-badge">{animal.species}</span>
+              <span className="profile-species-badge">
+                {localizeSpecies(animal.species)}
+              </span>
               <h1>{animal.name}</h1>
               {animal.breed && (
                 <p className="profile-breed">{animal.breed}</p>
@@ -135,21 +142,21 @@ function PetProfile() {
 
             <dl className="profile-facts">
               <div className="profile-fact">
-                <dt>Age</dt>
-                <dd>{animal.age}</dd>
+                <dt>{t('common.age')}</dt>
+                <dd>{localizeAge(animal.age)}</dd>
               </div>
               <div className="profile-fact">
-                <dt>Gender</dt>
-                <dd>{animal.gender}</dd>
+                <dt>{t('common.gender')}</dt>
+                <dd>{localizeGender(animal.gender)}</dd>
               </div>
               <div className="profile-fact">
-                <dt>Location</dt>
-                <dd>{animal.location}</dd>
+                <dt>{t('common.location')}</dt>
+                <dd>{localizeLocation(animal.location)}</dd>
               </div>
             </dl>
 
             <div className="profile-section">
-              <h2>Personality</h2>
+              <h2>{t('petProfile.personality')}</h2>
               <div className="personality-tags">
                 {(animal.personality || []).map((trait) => (
                   <span key={trait} className="personality-tag">
@@ -160,7 +167,7 @@ function PetProfile() {
             </div>
 
             <div className="profile-section">
-              <h2>About {animal.name}</h2>
+              <h2>{t('petProfile.about', { name: animal.name })}</h2>
               <p className="profile-description">{animal.description}</p>
             </div>
 
@@ -177,7 +184,7 @@ function PetProfile() {
                     aria-hidden="true"
                     className="btn-paw-sticker"
                   />
-                  <span>Adopt {animal.name}</span>
+                  <span>{t('common.adopt', { name: animal.name })}</span>
                 </button>
 
                 {heartBursts.map((burstId) => (
@@ -207,7 +214,7 @@ function PetProfile() {
               </div>
               <SharePetButton pet={animal} variant="button" />
               <Link to="/pets" className="btn btn-secondary">
-                Browse More Pets
+                {t('home.browsePets')}
               </Link>
             </div>
           </div>

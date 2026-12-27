@@ -1,20 +1,15 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Navbar.css';
-
-const THEMES = [
-  { id: 'white', label: 'White' },
-  { id: 'black', label: 'Black' },
-];
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
-  const themeWrapRef = useRef(null);
 
   const { user, isLoggedIn, logout } = useAuth();
+  const { t } = useLanguage();
 
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem('pawfinder-theme');
@@ -28,30 +23,12 @@ function Navbar() {
     localStorage.setItem('pawfinder-theme', theme);
   }, [theme]);
 
-  useEffect(() => {
-    if (!themeMenuOpen) return;
-
-    const handleClickOutside = (event) => {
-      if (
-        themeWrapRef.current &&
-        !themeWrapRef.current.contains(event.target)
-      ) {
-        setThemeMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [themeMenuOpen]);
-
   const closeMenu = () => {
     setMenuOpen(false);
-    setThemeMenuOpen(false);
   };
 
-  const handleSelectTheme = (newTheme) => {
-    setTheme(newTheme);
-    setThemeMenuOpen(false);
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'white' ? 'black' : 'white'));
   };
 
   const handleLogout = () => {
@@ -86,7 +63,7 @@ function Navbar() {
         <button
           type="button"
           className="navbar-toggle"
-          aria-label="Toggle navigation menu"
+          aria-label={t('nav.toggleMenu')}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
@@ -100,19 +77,19 @@ function Navbar() {
           <ul className="navbar-links navbar-main-links">
             <li>
               <NavLink to="/" end className="nav-link" onClick={closeMenu}>
-                Home
+                {t('nav.home')}
               </NavLink>
             </li>
 
             <li>
               <NavLink to="/pets" className="nav-link" onClick={closeMenu}>
-                Find a Pet
+                {t('nav.findPet')}
               </NavLink>
             </li>
 
             <li>
               <NavLink to="/lost-found" className="nav-link" onClick={closeMenu}>
-                Lost &amp; Found
+                {t('nav.lostFound')}
               </NavLink>
             </li>
           </ul>
@@ -137,7 +114,7 @@ function Navbar() {
               >
                 <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
               </svg>
-              <span>Favorites</span>
+              <span>{t('nav.favorites')}</span>
             </NavLink>
 
             <NavLink
@@ -160,7 +137,7 @@ function Navbar() {
                 <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" />
                 <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none" />
               </svg>
-              <span>Your Chats</span>
+              <span>{t('nav.chats')}</span>
             </NavLink>
 
             <span
@@ -174,13 +151,15 @@ function Navbar() {
                   {accountInitial}
                 </span>
                 <div className="navbar-account-text">
-                  <span className="navbar-account-label">Your Account</span>
+                  <span className="navbar-account-label">
+                    {t('nav.yourAccount')}
+                  </span>
                   <button
                     type="button"
                     className="navbar-logout-btn"
                     onClick={handleLogout}
                   >
-                    Log Out
+                    {t('nav.logout')}
                   </button>
                 </div>
               </div>
@@ -190,17 +169,18 @@ function Navbar() {
                 className="nav-link nav-link-cta"
                 onClick={closeMenu}
               >
-                Sign Up
+                {t('nav.signUp')}
               </NavLink>
             )}
 
-            <NavLink
-              to="/settings"
-              className="navbar-settings-btn"
-              aria-label="Settings"
-              title="Settings"
-              onClick={closeMenu}
-            >
+            <div className="navbar-utility-buttons">
+              <NavLink
+                to="/settings"
+                className="navbar-settings-btn"
+                aria-label={t('nav.settings')}
+                title={t('nav.settings')}
+                onClick={closeMenu}
+              >
               <svg
                 className="navbar-settings-icon"
                 viewBox="0 0 24 24"
@@ -216,38 +196,22 @@ function Navbar() {
               </svg>
             </NavLink>
 
-            <div className="theme-selector-wrap" ref={themeWrapRef}>
+            <div className="theme-selector-wrap">
               <button
                 type="button"
                 className="theme-trigger-btn"
-                aria-label="Change website theme"
-                aria-expanded={themeMenuOpen}
-                onClick={() => setThemeMenuOpen((prev) => !prev)}
+                aria-label={t('nav.toggleTheme')}
+                title={t('nav.toggleTheme')}
+                onClick={handleToggleTheme}
               >
                 <img
                   src="/assets/theme-change.png"
-                  alt="Theme selector"
+                  alt=""
+                  aria-hidden="true"
                   className="theme-trigger-img"
                 />
               </button>
-
-              {themeMenuOpen && (
-                <div className="theme-dropdown" role="menu">
-                  {THEMES.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="menuitem"
-                      className={`theme-option ${
-                        theme === item.id ? 'is-selected' : ''
-                      }`}
-                      onClick={() => handleSelectTheme(item.id)}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              )}
+            </div>
             </div>
           </div>
         </nav>

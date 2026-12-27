@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
+import { useLanguage } from '../context/LanguageContext';
 import './Chats.css';
 
 const SAMPLE_CONVERSATIONS = [
@@ -18,28 +19,28 @@ const SAMPLE_CONVERSATIONS = [
 ];
 
 function Chats() {
+  const { t } = useLanguage();
+
   return (
     <section className="page-section">
       <div className="container">
         <div className="chats-top-bar">
           <Link to="/pets" className="btn btn-secondary">
-            ← Go Back to Listings
+            ← {t('petProfile.back')}
           </Link>
         </div>
 
         <header className="page-header">
           <div className="chats-title-row">
             <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>Your Chats</h1>
+            <h1>{t('chats.title')}</h1>
           </div>
-          <p>
-            Connect with pet caregivers, shelters, and fellow animal lovers.
-          </p>
+          <p>{t('chats.subtitle')}</p>
         </header>
 
         <div className="chats-shell">
-          <aside className="chats-list" aria-label="Conversations">
-            <h2>Conversations</h2>
+          <aside className="chats-list" aria-label={t('chats.conversations')}>
+            <h2>{t('chats.conversations')}</h2>
             {SAMPLE_CONVERSATIONS.map((chat, index) => (
               <div
                 key={chat.id}
@@ -57,7 +58,7 @@ function Chats() {
           <div className="chats-window">
             <div className="chats-window-header">
               <strong>Nino (Luna’s Caregiver)</strong>
-              <span className="chat-status-badge">Online</span>
+              <span className="chat-status-badge">{t('chats.online')}</span>
             </div>
 
             <div className="chats-messages">
@@ -76,11 +77,11 @@ function Chats() {
             >
               <input
                 type="text"
-                placeholder="Type a message..."
-                aria-label="Message input"
+                placeholder={t('chats.placeholder')}
+                aria-label={t('chats.placeholder')}
               />
               <button type="submit" className="btn btn-primary">
-                Send
+                {t('chats.send')}
               </button>
             </form>
           </div>

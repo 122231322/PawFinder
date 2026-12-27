@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import FavoriteHeartButton from '../components/FavoriteHeartButton';
 import { fetchDailyAnimalNews } from '../utils/newsApi';
+import { useLanguage } from '../context/LanguageContext';
 import './Home.css';
 
 const SAMPLE_ANIMALS = [
@@ -57,6 +58,7 @@ function formatPublishedDate(isoString) {
 }
 
 function Home() {
+  const { t, localizeSpecies, localizeAge, localizeLocation } = useLanguage();
   const [articles, setArticles] = useState([]);
   const [currentNewsIndex, setCurrentNewsIndex] = useState(0);
   const [newsStatus, setNewsStatus] = useState('loading');
@@ -122,12 +124,8 @@ function Home() {
                 />
                 <span>PawFinder</span>
               </span>
-              <h1 className="hero-slogan">ყველა თათს — თავისი სახლი</h1>
-              <p className="hero-description">
-                A warm, community-driven platform helping homeless animals find
-                loving families and reuniting lost pets with the people who love
-                them.
-              </p>
+              <h1 className="hero-slogan">{t('home.slogan')}</h1>
+              <p className="hero-description">{t('home.description')}</p>
               <div className="hero-actions">
                 <Link to="/pets" className="btn btn-primary hero-action-btn">
                   <PawIcon
@@ -135,7 +133,7 @@ function Home() {
                     color="var(--color-bright-pink)"
                     className="hero-btn-paw"
                   />
-                  <span>Find a Pet</span>
+                  <span>{t('home.browsePets')}</span>
                 </Link>
                 <Link
                   to="/lost-found"
@@ -146,7 +144,7 @@ function Home() {
                     color="var(--color-bright-pink)"
                     className="hero-btn-paw"
                   />
-                  <span>Lost &amp; Found</span>
+                  <span>{t('home.lostFoundBtn')}</span>
                 </Link>
               </div>
             </div>
@@ -174,7 +172,7 @@ function Home() {
         <div className="container overview-grid">
           {/* Left — Daily Animal News */}
           <div className="overview-col">
-            <h2 className="home-band-title">Daily Animal News</h2>
+            <h2 className="home-band-title">{t('home.newsTitle')}</h2>
             <article className="news-feature-card">
               <PawIcon size={32} color="currentColor" className="news-deco-paw news-deco-1" />
               <PawIcon size={22} color="currentColor" className="news-deco-paw news-deco-2" />
@@ -209,27 +207,24 @@ function Home() {
                   {newsStatus === 'ready' && activeArticle
                     ? activeArticle.categoryLabel || activeArticle.source
                     : newsStatus === 'loading'
-                    ? 'Updating...'
-                    : 'Animal News'}
+                    ? t('home.newsUpdating')
+                    : t('home.newsBadge')}
                 </span>
               </div>
 
               <div className="news-body">
                 {newsStatus === 'loading' && (
                   <>
-                    <span className="news-meta">Daily Animal News</span>
-                    <h3>Loading Today&apos;s Stories...</h3>
-                    <p>
-                      Fetching animal facts, discoveries, and heartwarming
-                      stories.
-                    </p>
+                    <span className="news-meta">{t('home.newsTitle')}</span>
+                    <h3>{t('home.newsLoading')}</h3>
+                    <p>{t('home.newsLoadingDesc')}</p>
                   </>
                 )}
 
                 {newsStatus === 'error' && (
                   <>
-                    <span className="news-meta">Daily Animal News</span>
-                    <h3>News Temporarily Unavailable</h3>
+                    <span className="news-meta">{t('home.newsTitle')}</span>
+                    <h3>{t('home.newsUnavailable')}</h3>
                     <p>{newsError}</p>
                     <div className="news-actions">
                       <button
@@ -237,7 +232,7 @@ function Home() {
                         className="btn btn-secondary news-btn"
                         onClick={() => loadNews()}
                       >
-                        Try Again
+                        {t('home.newsTryAgain')}
                       </button>
                     </div>
                   </>
@@ -245,19 +240,16 @@ function Home() {
 
                 {newsStatus === 'empty' && (
                   <>
-                    <span className="news-meta">Daily Animal News</span>
-                    <h3>No Recent Stories Found</h3>
-                    <p>
-                      Check back soon for new animal facts, discoveries, and
-                      heartwarming stories.
-                    </p>
+                    <span className="news-meta">{t('home.newsTitle')}</span>
+                    <h3>{t('home.newsEmpty')}</h3>
+                    <p>{t('home.newsEmptyDesc')}</p>
                     <div className="news-actions">
                       <button
                         type="button"
                         className="btn btn-secondary news-btn"
                         onClick={() => loadNews()}
                       >
-                        Refresh
+                        {t('home.newsRefresh')}
                       </button>
                     </div>
                   </>
@@ -267,7 +259,7 @@ function Home() {
                   <>
                     <span className="news-meta">
                       {activeArticle.type === 'fact'
-                        ? `Educational Fact${
+                        ? `${t('home.newsFactPrefix')}${
                             activeArticle.source
                               ? ` • ${activeArticle.source}`
                               : ''
@@ -290,8 +282,8 @@ function Home() {
                         className="btn btn-primary news-btn"
                       >
                         {activeArticle.type === 'fact'
-                          ? 'Verify Source'
-                          : 'Read Full Story'}
+                          ? t('home.newsVerifySource')
+                          : t('home.newsReadStory')}
                       </a>
 
                       {articles.length > 1 && (
@@ -303,7 +295,7 @@ function Home() {
                             type="button"
                             className="news-pager-btn"
                             onClick={handlePrevNews}
-                            aria-label="Previous article"
+                            aria-label={t('home.newsPrev')}
                           >
                             <svg
                               width="14"
@@ -326,7 +318,7 @@ function Home() {
                             type="button"
                             className="news-pager-btn"
                             onClick={handleNextNews}
-                            aria-label="Next article"
+                            aria-label={t('home.newsNext')}
                           >
                             <svg
                               width="14"
@@ -354,30 +346,30 @@ function Home() {
           {/* Right — Stacked Easy Steps + How PawFinder Helps */}
           <div className="overview-col overview-right-stack">
             <div>
-              <h2 className="home-band-title">How It Works</h2>
+              <h2 className="home-band-title">{t('home.howItWorks')}</h2>
               <div className="compact-steps-grid">
                 <div className="compact-step-card">
                   <span className="step-number">1</span>
-                  <h3>Discover</h3>
-                  <p>Browse adoptable pets or check lost &amp; found posts.</p>
+                  <h3>{t('home.step1Title')}</h3>
+                  <p>{t('home.step1Desc')}</p>
                 </div>
 
                 <div className="compact-step-card">
                   <span className="step-number">2</span>
-                  <h3>Connect</h3>
-                  <p>Reach out directly to the caregiver or pet owner.</p>
+                  <h3>{t('home.step2Title')}</h3>
+                  <p>{t('home.step2Desc')}</p>
                 </div>
 
                 <div className="compact-step-card">
                   <span className="step-number">3</span>
-                  <h3>Find Home</h3>
-                  <p>Start a loving new chapter or reunite a lost pet.</p>
+                  <h3>{t('home.step3Title')}</h3>
+                  <p>{t('home.step3Desc')}</p>
                 </div>
               </div>
             </div>
 
             <div>
-              <h2 className="home-band-title">How PawFinder Helps</h2>
+              <h2 className="home-band-title">{t('home.howHelps')}</h2>
               <div className="compact-helps-grid">
                 <article className="compact-help-card compact-help-pink">
                   <div className="compact-help-img-wrap">
@@ -388,12 +380,10 @@ function Home() {
                     />
                   </div>
                   <div className="compact-help-body">
-                    <h3>Find a Home</h3>
-                    <p>
-                      Discover dogs and cats waiting for adoption near you.
-                    </p>
+                    <h3>{t('home.helpAdoptTitle')}</h3>
+                    <p>{t('home.helpAdoptDesc')}</p>
                     <Link to="/pets" className="helps-link">
-                      Browse Adoptable Pets →
+                      {t('home.helpAdoptLink')}
                     </Link>
                   </div>
                 </article>
@@ -407,12 +397,10 @@ function Home() {
                     />
                   </div>
                   <div className="compact-help-body">
-                    <h3>Lost &amp; Found</h3>
-                    <p>
-                      Publish missing or found pet announcements quickly.
-                    </p>
+                    <h3>{t('home.helpLfTitle')}</h3>
+                    <p>{t('home.helpLfDesc')}</p>
                     <Link to="/lost-found" className="helps-link">
-                      Explore Lost &amp; Found →
+                      {t('home.helpLfLink')}
                     </Link>
                   </div>
                 </article>
@@ -428,9 +416,9 @@ function Home() {
           <div className="section-heading">
             <div className="section-title-row">
               <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-              <h2>Meet Your Future Best Friend</h2>
+              <h2>{t('home.featuredTitle')}</h2>
             </div>
-            <p>A few of the wonderful companions waiting to meet you.</p>
+            <p>{t('home.featuredSubtitle')}</p>
           </div>
 
           <div className="featured-grid">
@@ -442,21 +430,24 @@ function Home() {
                     alt={`${animal.name}, ${animal.species}`}
                     className="animal-image"
                   />
-                  <span className="animal-species-badge">{animal.species}</span>
+                  <span className="animal-species-badge">
+                    {localizeSpecies(animal.species)}
+                  </span>
                   <FavoriteHeartButton pet={animal} />
                 </div>
                 <div className="animal-card-body">
                   <h3>{animal.name}</h3>
                   <ul className="animal-meta">
                     <li>
-                      <strong>Age:</strong> {animal.age}
+                      <strong>{t('common.age')}:</strong> {localizeAge(animal.age)}
                     </li>
                     <li>
-                      <strong>Location:</strong> {animal.location}
+                      <strong>{t('common.location')}:</strong>{' '}
+                      {localizeLocation(animal.location)}
                     </li>
                   </ul>
                   <Link to="/pets" className="btn btn-secondary animal-btn">
-                    View Details
+                    {t('home.viewDetails')}
                   </Link>
                 </div>
               </article>
@@ -486,13 +477,10 @@ function Home() {
               circleBg="var(--color-surface)"
               className="cta-main-paw"
             />
-            <h2>Every Paw Deserves a Home</h2>
-            <p>
-              Whether you are ready to adopt or want to help reunite a lost pet,
-              your kindness can change a life today.
-            </p>
+            <h2>{t('home.ctaTitle')}</h2>
+            <p>{t('home.ctaDesc')}</p>
             <Link to="/pets" className="btn btn-primary">
-              Find a Pet
+              {t('home.browsePets')}
             </Link>
           </div>
         </div>

@@ -700,7 +700,7 @@
 .cta-banner {
   position: relative;
   background-color: #fff6fa;
-  background-image: url('/assets/cta-pink-plaid.jpg');
+  background-image: url('/assets/cta-bg.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -819,6 +819,13 @@
 @media (max-width: 640px) {
   .explore-pills {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore-pill {
+    white-space: normal;
+    text-align: center;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.86rem;
   }
 
   .news-feature-card {

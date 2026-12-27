@@ -103,6 +103,21 @@
   gap: 0.85rem;
 }
 
+@media (max-width: 520px) {
+  .lf-section {
+    padding: 1.25rem;
+  }
+
+  .lf-report-card {
+    flex-direction: column;
+  }
+
+  .lf-report-img {
+    width: 100%;
+    height: 160px;
+  }
+}
+
 .lf-section-lost {
   border-top: 6px solid var(--color-bright-pink);
 }

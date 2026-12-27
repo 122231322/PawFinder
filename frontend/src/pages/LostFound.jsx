@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import {
   deleteReport,
   fetchReports,
@@ -20,6 +21,12 @@ function formatRemaining(ms) {
 
 function LostFound() {
   const { user, isLoggedIn } = useAuth();
+  const {
+    t,
+    language,
+    localizeAge,
+    localizeLocation,
+  } = useLanguage();
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => Date.now());
@@ -37,7 +44,7 @@ function LostFound() {
       const data = await fetchReports();
       setReports(data);
     } catch {
-      setActionError('Unable to load listings from server.');
+      setActionError(t('lf.deleteError'));
     } finally {
       setLoading(false);
     }
@@ -98,7 +105,7 @@ function LostFound() {
       setDeleteTarget(null);
       setActionSuccess('Listing deleted successfully.');
     } catch (err) {
-      setActionError(err.message || 'Could not delete listing.');
+      setActionError(err.message || t('lf.deleteError'));
       setDeleteTarget(null);
     } finally {
       setDeleting(false);
@@ -129,26 +136,34 @@ function LostFound() {
           className="lf-report-img"
         />
         <div className="lf-report-body">
-          <h3>{report.type === 'lost' ? report.pet_name : 'Found Pet'}</h3>
+          <h3>
+            {report.type === 'lost'
+              ? report.pet_name
+              : language === 'ka'
+              ? 'ნაპოვნი ცხოველი'
+              : 'Found Pet'}
+          </h3>
           {report.type === 'lost' && (
             <p>
-              <strong>Age:</strong> {report.pet_age}
+              <strong>{t('common.age')}:</strong> {localizeAge(report.pet_age)}
             </p>
           )}
           <p>
             <strong>
-              {report.type === 'lost' ? 'Last Seen:' : 'Found At:'}
+              {report.type === 'lost'
+                ? `${t('lf.lastSeen')}:`
+                : `${t('lf.foundLocation')}:`}
             </strong>{' '}
-            {report.location}
+            {localizeLocation(report.location)}
           </p>
           <p>
-            <strong>Contact:</strong> {report.contact}
+            <strong>{t('lf.contact')}:</strong> {report.contact}
           </p>
           {report.additional_info && (
             <p className="lf-report-notes">{report.additional_info}</p>
           )}
           <p className="lf-report-timestamp">
-            Last refreshed:{' '}
+            {language === 'ka' ? 'ბოლოს განახლდა:' : 'Last refreshed:'}{' '}
             {new Date(report.last_refreshed_at).toLocaleString()}
           </p>
 
@@ -160,7 +175,7 @@ function LostFound() {
                     to={`/lost-found/edit/${report.id}`}
                     className="btn btn-secondary lf-action-btn"
                   >
-                    Edit Listing
+                    {t('lf.edit')}
                   </Link>
                   <button
                     type="button"
@@ -169,9 +184,15 @@ function LostFound() {
                     onClick={() => handleRefresh(report.id)}
                   >
                     {refreshingId === report.id
-                      ? 'Refreshing...'
+                      ? language === 'ka'
+                        ? 'ახლდება...'
+                        : 'Refreshing...'
                       : onCooldown
-                      ? `Available in ${formatRemaining(remainingMs)}`
+                      ? `${
+                          language === 'ka' ? 'ხელმისაწვდომია' : 'Available in'
+                        } ${formatRemaining(remainingMs)}`
+                      : language === 'ka'
+                      ? 'განახლება'
                       : 'Refresh Listing'}
                   </button>
                 </>
@@ -182,7 +203,7 @@ function LostFound() {
                   className="btn lf-delete-btn lf-action-btn"
                   onClick={() => setDeleteTarget(report)}
                 >
-                  Delete
+                  {t('lf.delete')}
                 </button>
               )}
             </div>
@@ -196,17 +217,14 @@ function LostFound() {
     <section className="page-section">
       <div className="container">
         <header className="page-header">
-          <h1>Lost &amp; Found</h1>
-          <p>
-            Help reunite lost pets with their families. Browse or share
-            announcements in the separate Lost and Found sections below.
-          </p>
+          <h1>{t('lf.title')}</h1>
+          <p>{t('lf.subtitle')}</p>
           <div className="lf-cta-row">
             <Link to="/lost-found/lost" className="btn btn-primary">
-              I Lost My Pet
+              {t('lf.reportLostBtn')}
             </Link>
             <Link to="/lost-found/found" className="btn btn-secondary">
-              I Found a Pet
+              {t('lf.reportFoundBtn')}
             </Link>
           </div>
           {actionError && <p className="lf-action-error">{actionError}</p>}
@@ -228,22 +246,18 @@ function LostFound() {
             aria-labelledby="lost-heading"
           >
             <div className="lf-header">
-              <span className="lf-badge lf-badge-lost">Missing</span>
-              <h2 id="lost-heading">Lost Animals</h2>
+              <span className="lf-badge lf-badge-lost">{t('lf.lostBadge')}</span>
+              <h2 id="lost-heading">{t('lf.lostTitle')}</h2>
             </div>
-            <p className="lf-description">
-              Reports of pets that have gone missing from their homes.
-            </p>
+            <p className="lf-description">{t('lf.lostDesc')}</p>
             {loading ? (
-              <div className="lf-placeholder">Loading lost animal reports...</div>
+              <div className="lf-placeholder">{t('common.loading')}</div>
             ) : lostReports.length > 0 ? (
               <div className="lf-reports-list">
                 {lostReports.map(renderReportCard)}
               </div>
             ) : (
-              <div className="lf-placeholder">
-                Lost animal announcements will appear here.
-              </div>
+              <div className="lf-placeholder">{t('lf.empty')}</div>
             )}
           </section>
 
@@ -252,23 +266,18 @@ function LostFound() {
             aria-labelledby="found-heading"
           >
             <div className="lf-header">
-              <span className="lf-badge lf-badge-found">Found</span>
-              <h2 id="found-heading">Found Animals</h2>
+              <span className="lf-badge lf-badge-found">{t('lf.foundBadge')}</span>
+              <h2 id="found-heading">{t('lf.foundTitle')}</h2>
             </div>
-            <p className="lf-description">
-              Reports of animals that have been found and are waiting to be
-              reunited.
-            </p>
+            <p className="lf-description">{t('lf.foundDesc')}</p>
             {loading ? (
-              <div className="lf-placeholder">Loading found animal reports...</div>
+              <div className="lf-placeholder">{t('common.loading')}</div>
             ) : foundReports.length > 0 ? (
               <div className="lf-reports-list">
                 {foundReports.map(renderReportCard)}
               </div>
             ) : (
-              <div className="lf-placeholder">
-                Found animal announcements will appear here.
-              </div>
+              <div className="lf-placeholder">{t('lf.empty')}</div>
             )}
           </section>
         </div>
@@ -282,15 +291,21 @@ function LostFound() {
           aria-labelledby="lf-delete-title"
         >
           <div className="lf-modal">
-            <h2 id="lf-delete-title">Delete This Listing?</h2>
+            <h2 id="lf-delete-title">
+              {language === 'ka' ? 'წავშალოთ განცხადება?' : 'Delete This Listing?'}
+            </h2>
             <p>
-              This will permanently delete the listing for{' '}
+              {language === 'ka'
+                ? 'ეს სამუდამოდ წაშლის განცხადებას:'
+                : 'This will permanently delete the listing for'}{' '}
               <strong>
                 {deleteTarget.type === 'lost'
                   ? deleteTarget.pet_name
+                  : language === 'ka'
+                  ? 'ნაპოვნი ცხოველი'
                   : 'this found pet'}
               </strong>
-              . This action cannot be undone.
+              .
             </p>
             <div className="lf-modal-actions">
               <button
@@ -299,7 +314,7 @@ function LostFound() {
                 onClick={() => setDeleteTarget(null)}
                 disabled={deleting}
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="button"
@@ -307,7 +322,7 @@ function LostFound() {
                 onClick={handleConfirmDelete}
                 disabled={deleting}
               >
-                {deleting ? 'Deleting...' : 'Confirm Delete'}
+                {deleting ? t('lf.deleting') : t('lf.delete')}
               </button>
             </div>
           </div>

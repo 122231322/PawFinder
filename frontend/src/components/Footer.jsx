@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 import './Footer.css';
 
 const BRAND_COLORS = [
@@ -10,6 +11,8 @@ const BRAND_COLORS = [
 ];
 
 function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -23,7 +26,7 @@ function Footer() {
             />
             <span className="footer-name">PawFinder</span>
           </Link>
-          <p className="footer-slogan">ყველა თათს — თავისი სახლი</p>
+          <p className="footer-slogan">{t('footer.slogan')}</p>
         </div>
 
         <div className="footer-center">
@@ -34,11 +37,11 @@ function Footer() {
               aria-hidden="true"
               className="footer-contact-icon"
             />
-            <span>Contact Us</span>
+            <span>{t('footer.contactUs')}</span>
           </Link>
 
-          <div className="footer-palette" aria-label="Our Colors">
-            <span className="footer-palette-label">Our Colors</span>
+          <div className="footer-palette" aria-label={t('footer.ourColors')}>
+            <span className="footer-palette-label">{t('footer.ourColors')}</span>
             <ul className="footer-swatches">
               {BRAND_COLORS.map((hex) => (
                 <li key={hex} className="footer-swatch-item">
