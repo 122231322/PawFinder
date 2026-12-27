@@ -10,6 +10,39 @@
   margin-bottom: 0;
 }
 
+.findpet-quickmatch-callout {
+  margin-top: 1.05rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 18px;
+  background-color: var(--color-pastel-pink);
+  border: 1.5px solid rgba(252, 172, 209, 0.75);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme='black'] .findpet-quickmatch-callout {
+  background-color: rgba(252, 172, 209, 0.12);
+  border-color: rgba(252, 172, 209, 0.35);
+}
+
+.findpet-quickmatch-text {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.findpet-quickmatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.25rem;
+  font-size: 0.92rem;
+}
+
 .category-pills {
   display: flex;
   justify-content: center;

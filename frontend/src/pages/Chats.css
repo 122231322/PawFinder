@@ -73,6 +73,13 @@
   color: var(--color-text-secondary);
 }
 
+[data-theme='black'] .chat-thread.is-active .chat-thread-top,
+[data-theme='black'] .chat-thread.is-active .chat-thread-top strong,
+[data-theme='black'] .chat-thread.is-active .chat-thread-top span,
+[data-theme='black'] .chat-thread.is-active p {
+  color: #111111;
+}
+
 .chats-window {
   display: flex;
   flex-direction: column;

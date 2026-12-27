@@ -20,6 +20,14 @@ export function saveOwnerToken(reportId, token) {
   localStorage.setItem(TOKENS_KEY, JSON.stringify(tokens));
 }
 
+export function removeOwnerToken(reportId) {
+  const tokens = getOwnerTokens();
+  if (tokens[reportId]) {
+    delete tokens[reportId];
+    localStorage.setItem(TOKENS_KEY, JSON.stringify(tokens));
+  }
+}
+
 export async function fetchReports() {
   const res = await fetch(API_BASE);
   if (!res.ok) throw new Error('Failed to load listings.');
@@ -33,9 +41,15 @@ export async function fetchReportById(id) {
 }
 
 export async function createReport(payload) {
+  const authToken = localStorage.getItem('pawfinder-token');
+  const headers = { 'Content-Type': 'application/json' };
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+
   const res = await fetch(API_BASE, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: JSON.stringify(payload),
   });
   const data = await res.json();
@@ -74,5 +88,28 @@ export async function refreshReport(id) {
     err.remainingSeconds = data.remainingSeconds;
     throw err;
   }
+  return data;
+}
+
+export async function deleteReport(id) {
+  const authToken = localStorage.getItem('pawfinder-token');
+  const ownerToken = getOwnerToken(id);
+  const headers = {};
+  if (authToken) {
+    headers.Authorization = `Bearer ${authToken}`;
+  }
+  if (ownerToken) {
+    headers['x-owner-token'] = ownerToken;
+  }
+
+  const res = await fetch(`${API_BASE}/${id}`, {
+    method: 'DELETE',
+    headers,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || 'Failed to delete listing.');
+  }
+  removeOwnerToken(id);
   return data;
 }

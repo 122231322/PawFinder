@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import FavoriteHeartButton from './FavoriteHeartButton';
+import SharePetButton from './SharePetButton';
 import './AnimalCard.css';
 
 function AnimalCard({ animal, onPreview }) {
@@ -22,6 +24,8 @@ function AnimalCard({ animal, onPreview }) {
           className="pet-card-image"
         />
         <span className="pet-card-species">{animal.species}</span>
+        <SharePetButton pet={animal} variant="icon" />
+        <FavoriteHeartButton pet={animal} />
       </div>
 
       <div className="pet-card-body">
@@ -42,8 +46,14 @@ function AnimalCard({ animal, onPreview }) {
           </div>
         </dl>
 
-        <Link to={`/pets/${animal.id}`} className="btn btn-secondary pet-card-btn">
-          Meet {animal.name}
+        <Link to={`/pets/${animal.id}`} className="btn btn-paw-tab pet-card-btn">
+          <img
+            src="/assets/pawfinder-paw.png"
+            alt=""
+            aria-hidden="true"
+            className="btn-paw-sticker"
+          />
+          <span>Meet {animal.name}</span>
         </Link>
       </div>
     </article>

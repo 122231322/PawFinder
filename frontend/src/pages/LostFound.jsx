@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import {
+  deleteReport,
   fetchReports,
   getOwnerToken,
   refreshReport,
@@ -17,11 +19,18 @@ function formatRemaining(ms) {
 }
 
 function LostFound() {
+  const { user, isLoggedIn } = useAuth();
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [now, setNow] = useState(() => Date.now());
   const [refreshingId, setRefreshingId] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState('');
+  const [actionSuccess, setActionSuccess] = useState('');
+  const [isSuccessFading, setIsSuccessFading] = useState(false);
+
+  const currentUserId = user?.id || user?._id || null;
 
   const loadReports = async () => {
     try {
@@ -43,9 +52,31 @@ function LostFound() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    if (!actionSuccess) {
+      setIsSuccessFading(false);
+      return;
+    }
+
+    const fadeTimer = setTimeout(() => {
+      setIsSuccessFading(true);
+    }, 2200);
+
+    const removeTimer = setTimeout(() => {
+      setActionSuccess('');
+      setIsSuccessFading(false);
+    }, 2800);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+    };
+  }, [actionSuccess]);
+
   const handleRefresh = async (id) => {
     setRefreshingId(id);
     setActionError('');
+    setActionSuccess('');
     try {
       await refreshReport(id);
       await loadReports();
@@ -56,11 +87,36 @@ function LostFound() {
     }
   };
 
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget || deleting) return;
+    setDeleting(true);
+    setActionError('');
+    setActionSuccess('');
+    try {
+      await deleteReport(deleteTarget.id);
+      setReports((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
+      setActionSuccess('Listing deleted successfully.');
+    } catch (err) {
+      setActionError(err.message || 'Could not delete listing.');
+      setDeleteTarget(null);
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const lostReports = reports.filter((r) => r.type === 'lost');
   const foundReports = reports.filter((r) => r.type === 'found');
 
   const renderReportCard = (report) => {
-    const isOwner = Boolean(getOwnerToken(report.id));
+    const hasOwnerToken = Boolean(getOwnerToken(report.id));
+    const isCreator =
+      isLoggedIn &&
+      ((report.creator_id &&
+        currentUserId &&
+        String(report.creator_id) === String(currentUserId)) ||
+        (!report.creator_id && hasOwnerToken));
+    const isOwner = hasOwnerToken;
     const lastRefreshedMs = new Date(report.last_refreshed_at).getTime();
     const remainingMs = Math.max(0, lastRefreshedMs + COOLDOWN_MS - now);
     const onCooldown = remainingMs > 0;
@@ -96,26 +152,39 @@ function LostFound() {
             {new Date(report.last_refreshed_at).toLocaleString()}
           </p>
 
-          {isOwner && (
+          {(isOwner || isCreator) && (
             <div className="lf-card-actions">
-              <Link
-                to={`/lost-found/edit/${report.id}`}
-                className="btn btn-secondary lf-action-btn"
-              >
-                Edit Listing
-              </Link>
-              <button
-                type="button"
-                className="btn btn-primary lf-action-btn"
-                disabled={onCooldown || refreshingId === report.id}
-                onClick={() => handleRefresh(report.id)}
-              >
-                {refreshingId === report.id
-                  ? 'Refreshing...'
-                  : onCooldown
-                  ? `Available in ${formatRemaining(remainingMs)}`
-                  : 'Refresh Listing'}
-              </button>
+              {isOwner && (
+                <>
+                  <Link
+                    to={`/lost-found/edit/${report.id}`}
+                    className="btn btn-secondary lf-action-btn"
+                  >
+                    Edit Listing
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn btn-primary lf-action-btn"
+                    disabled={onCooldown || refreshingId === report.id}
+                    onClick={() => handleRefresh(report.id)}
+                  >
+                    {refreshingId === report.id
+                      ? 'Refreshing...'
+                      : onCooldown
+                      ? `Available in ${formatRemaining(remainingMs)}`
+                      : 'Refresh Listing'}
+                  </button>
+                </>
+              )}
+              {isCreator && (
+                <button
+                  type="button"
+                  className="btn lf-delete-btn lf-action-btn"
+                  onClick={() => setDeleteTarget(report)}
+                >
+                  Delete
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -141,6 +210,16 @@ function LostFound() {
             </Link>
           </div>
           {actionError && <p className="lf-action-error">{actionError}</p>}
+          {actionSuccess && (
+            <p
+              className={`lf-action-success ${
+                isSuccessFading ? 'is-fading' : ''
+              }`}
+              role="status"
+            >
+              {actionSuccess}
+            </p>
+          )}
         </header>
 
         <div className="lost-found-grid">
@@ -194,6 +273,46 @@ function LostFound() {
           </section>
         </div>
       </div>
+
+      {deleteTarget && (
+        <div
+          className="lf-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="lf-delete-title"
+        >
+          <div className="lf-modal">
+            <h2 id="lf-delete-title">Delete This Listing?</h2>
+            <p>
+              This will permanently delete the listing for{' '}
+              <strong>
+                {deleteTarget.type === 'lost'
+                  ? deleteTarget.pet_name
+                  : 'this found pet'}
+              </strong>
+              . This action cannot be undone.
+            </p>
+            <div className="lf-modal-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setDeleteTarget(null)}
+                disabled={deleting}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn lf-delete-btn"
+                onClick={handleConfirmDelete}
+                disabled={deleting}
+              >
+                {deleting ? 'Deleting...' : 'Confirm Delete'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

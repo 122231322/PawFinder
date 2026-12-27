@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
+import SharePetButton from '../components/SharePetButton';
 import { fetchPetById } from '../utils/petsApi';
 import './PetProfile.css';
 
@@ -167,10 +168,15 @@ function PetProfile() {
               <div className="adopt-btn-wrap">
                 <button
                   type="button"
-                  className="btn btn-primary"
+                  className="btn btn-paw-tab"
                   onClick={handleAdoptClick}
                 >
-                  <PawIcon size={18} color="var(--color-text-on-primary)" />
+                  <img
+                    src="/assets/pawfinder-paw.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="btn-paw-sticker"
+                  />
                   <span>Adopt {animal.name}</span>
                 </button>
 
@@ -199,6 +205,7 @@ function PetProfile() {
                   </span>
                 ))}
               </div>
+              <SharePetButton pet={animal} variant="button" />
               <Link to="/pets" className="btn btn-secondary">
                 Browse More Pets
               </Link>

@@ -121,6 +121,19 @@ function FindPet() {
             Discover wonderful animals waiting for loving homes. Filter by
             category, age, or location to meet your future best friend.
           </p>
+          <div className="findpet-quickmatch-callout">
+            <p className="findpet-quickmatch-text">
+              Not sure who to pick? Take our Quick Match quiz and find a furry
+              friend who fits your lifestyle!
+            </p>
+            <Link
+              to="/quick-match"
+              className="btn btn-primary findpet-quickmatch-btn"
+            >
+              <PawIcon size={17} color="currentColor" />
+              <span>Take Quick Match</span>
+            </Link>
+          </div>
         </header>
 
         <div className="category-pills" role="group" aria-label="Animal types">

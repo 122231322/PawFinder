@@ -4,6 +4,12 @@ function stripPrivateFields(doc, ret) {
   if (ret._id) {
     ret.id = ret._id.toString();
   }
+  if (ret.creator_user_id) {
+    ret.creator_id = ret.creator_user_id.toString();
+  } else {
+    ret.creator_id = null;
+  }
+  delete ret.creator_user_id;
   delete ret.owner_token;
   delete ret.__v;
   return ret;
@@ -72,6 +78,11 @@ const reportSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Owner token is required.'],
       select: false,
+    },
+    creator_user_id: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      default: null,
     },
     last_refreshed_at: {
       type: Date,

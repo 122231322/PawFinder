@@ -35,7 +35,7 @@
 .pet-card-species {
   position: absolute;
   top: 0.75rem;
-  right: 0.75rem;
+  left: 0.75rem;
   z-index: 2;
   padding: 0.25rem 0.8rem;
   border-radius: var(--radius-pill);
@@ -85,8 +85,8 @@
 
 .pet-card-btn {
   margin-top: auto;
-  width: 100%;
-  padding: 0.68rem 1rem;
+  width: calc(100% - 18px);
+  padding: 0.68rem 1rem 0.68rem 2.35rem;
   font-size: 0.94rem;
 }
 

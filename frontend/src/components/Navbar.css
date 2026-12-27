@@ -231,6 +231,13 @@
   height: 20px;
   object-fit: contain;
   flex-shrink: 0;
+  stroke: #FCACD1;
+}
+
+.navbar-action-pill:hover .navbar-favorites-heart,
+.navbar-action-pill.active .navbar-favorites-heart {
+  fill: #FDBCD9;
+  stroke: #FCACD1;
 }
 
 .nav-link-cta {

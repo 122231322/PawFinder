@@ -161,3 +161,79 @@
   font-size: 0.96rem;
   font-weight: 500;
 }
+
+.lf-delete-btn {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-color: rgba(144, 113, 98, 0.25);
+  box-shadow: var(--shadow-sm);
+}
+
+.lf-delete-btn:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.lf-action-success {
+  margin-top: 0.85rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-pastel-pink);
+  color: #907162;
+  font-weight: 700;
+  display: inline-block;
+  opacity: 1;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.lf-action-success.is-fading {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+[data-theme='black'] .lf-action-success {
+  background-color: var(--color-bright-pink);
+  color: #111111;
+}
+
+.lf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(34, 24, 28, 0.52);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lf-modal {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-bright-pink);
+  border-radius: 22px;
+  padding: 1.75rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.lf-modal h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.lf-modal p {
+  margin: 0 0 1.35rem;
+  color: var(--color-text-secondary);
+}
+
+.lf-modal-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

@@ -133,7 +133,7 @@
 }
 
 .lf-success-box {
-  background-color: var(--color-pastel-yellow);
+  background-color: #111111;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   padding: 1.75rem;
@@ -142,7 +142,12 @@
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
-  color: #4e3b31;
+  color: #ffffff;
+}
+
+[data-theme='black'] .lf-success-box {
+  background-color: #FFD9EF;
+  color: #111111;
 }
 
 .lf-success-box h2 {

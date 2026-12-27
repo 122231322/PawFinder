@@ -1,19 +1,13 @@
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
+import FavoriteHeartButton from '../components/FavoriteHeartButton';
+import { fetchDailyAnimalNews } from '../utils/newsApi';
 import './Home.css';
-
-const EXPLORE_CATEGORIES = [
-  { label: 'Dogs', icon: '🐶', to: '/pets' },
-  { label: 'Cats', icon: '🐱', to: '/pets' },
-  { label: 'Bunnies', icon: '🐰', to: '/pets' },
-  { label: 'Birds', icon: '🐦', to: '/pets' },
-  { label: 'Other', icon: '✨', to: '/pets' },
-  { label: 'All Animals', icon: 'paw', to: '/pets' },
-];
 
 const SAMPLE_ANIMALS = [
   {
-    id: 1,
+    id: '1',
     name: 'Luna',
     species: 'Dog',
     age: '2 years',
@@ -22,7 +16,7 @@ const SAMPLE_ANIMALS = [
       'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: 2,
+    id: '2',
     name: 'Milo',
     species: 'Cat',
     age: '1 year',
@@ -31,7 +25,7 @@ const SAMPLE_ANIMALS = [
       'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: 3,
+    id: '3',
     name: 'Bella',
     species: 'Dog',
     age: '3 years',
@@ -40,7 +34,7 @@ const SAMPLE_ANIMALS = [
       'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80',
   },
   {
-    id: 4,
+    id: '4',
     name: 'Simba',
     species: 'Cat',
     age: '8 months',
@@ -50,7 +44,68 @@ const SAMPLE_ANIMALS = [
   },
 ];
 
+function formatPublishedDate(isoString) {
+  if (!isoString) return '';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return '';
+
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
 function Home() {
+  const [articles, setArticles] = useState([]);
+  const [currentNewsIndex, setCurrentNewsIndex] = useState(0);
+  const [newsStatus, setNewsStatus] = useState('loading');
+  const [newsError, setNewsError] = useState('');
+  const [failedImageUrl, setFailedImageUrl] = useState(null);
+
+  const fetchAndSetNews = useCallback(async (signal) => {
+    try {
+      const fetched = await fetchDailyAnimalNews({ signal });
+      setArticles(fetched);
+      setCurrentNewsIndex(0);
+      setFailedImageUrl(null);
+      setNewsStatus(fetched.length > 0 ? 'ready' : 'empty');
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+      setArticles([]);
+      setNewsError(error.message || 'Unable to load daily animal news.');
+      setNewsStatus('error');
+    }
+  }, []);
+
+  const loadNews = useCallback(() => {
+    setNewsStatus('loading');
+    setNewsError('');
+    fetchAndSetNews();
+  }, [fetchAndSetNews]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchAndSetNews(controller.signal);
+    return () => controller.abort();
+  }, [fetchAndSetNews]);
+
+  const activeArticle = articles[currentNewsIndex] || null;
+  const showArticleImage =
+    Boolean(activeArticle?.image) && failedImageUrl !== activeArticle?.image;
+
+  const handlePrevNews = () => {
+    setCurrentNewsIndex((prev) =>
+      prev === 0 ? articles.length - 1 : prev - 1
+    );
+  };
+
+  const handleNextNews = () => {
+    setCurrentNewsIndex((prev) =>
+      prev === articles.length - 1 ? 0 : prev + 1
+    );
+  };
+
   return (
     <div className="home-page">
       {/* 1. Framed Hero Banner (Reference Layout) */}
@@ -74,11 +129,24 @@ function Home() {
                 them.
               </p>
               <div className="hero-actions">
-                <Link to="/pets" className="btn btn-primary">
-                  Find a Pet
+                <Link to="/pets" className="btn btn-primary hero-action-btn">
+                  <PawIcon
+                    size={18}
+                    color="var(--color-bright-pink)"
+                    className="hero-btn-paw"
+                  />
+                  <span>Find a Pet</span>
                 </Link>
-                <Link to="/lost-found" className="btn btn-secondary">
-                  Lost &amp; Found
+                <Link
+                  to="/lost-found"
+                  className="btn btn-secondary hero-action-btn"
+                >
+                  <PawIcon
+                    size={18}
+                    color="var(--color-bright-pink)"
+                    className="hero-btn-paw"
+                  />
+                  <span>Lost &amp; Found</span>
                 </Link>
               </div>
             </div>
@@ -86,9 +154,14 @@ function Home() {
             <div className="hero-media">
               <div className="hero-image-frame">
                 <img
-                  src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80"
-                  alt="Happy dogs running together outdoors"
-                  className="hero-image"
+                  src="/assets/hero-kitten-white.jpg"
+                  alt="Fluffy white kitten lying on a soft pink background"
+                  className="hero-image hero-image-light"
+                />
+                <img
+                  src="/assets/hero-kitten-black.jpg"
+                  alt="Cute black and white tuxedo kitten on a soft pink background"
+                  className="hero-image hero-image-dark"
                 />
               </div>
             </div>
@@ -96,65 +169,184 @@ function Home() {
         </div>
       </section>
 
-      {/* 2. Explore Category Pill Row (Reference Layout) */}
-      <section className="explore-strip" aria-labelledby="explore-heading">
-        <div className="container">
-          <h2 id="explore-heading" className="home-band-title">
-            Explore Sweet Friends Waiting for You
-          </h2>
-          <div className="explore-pills">
-            {EXPLORE_CATEGORIES.map((item) => (
-              <Link key={item.label} to={item.to} className="explore-pill">
-                <span className="explore-pill-icon" aria-hidden="true">
-                  {item.icon === 'paw' ? (
-                    <img
-                      src="/assets/pawfinder-paw.png"
-                      alt=""
-                      className="explore-pill-paw"
-                    />
-                  ) : (
-                    item.icon
-                  )}
-                </span>
-                <span>{item.label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 3. Main Asymmetric Split Band (Reference Layout) */}
       <section className="overview-band">
         <div className="container overview-grid">
-          {/* Left — Daily Animal News (replaces Pet of the Week) */}
+          {/* Left — Daily Animal News */}
           <div className="overview-col">
             <h2 className="home-band-title">Daily Animal News</h2>
             <article className="news-feature-card">
-              <div className="news-visual" aria-hidden="true">
-                <div className="news-visual-circle">
+              <PawIcon size={32} color="currentColor" className="news-deco-paw news-deco-1" />
+              <PawIcon size={22} color="currentColor" className="news-deco-paw news-deco-2" />
+              <PawIcon size={26} color="currentColor" className="news-deco-paw news-deco-3" />
+              <PawIcon size={20} color="currentColor" className="news-deco-paw news-deco-4" />
+              <PawIcon size={28} color="currentColor" className="news-deco-paw news-deco-5" />
+              <PawIcon size={18} color="currentColor" className="news-deco-paw news-deco-6" />
+              <div
+                className={`news-visual${
+                  newsStatus === 'ready' && showArticleImage
+                    ? ' news-visual-has-image'
+                    : ''
+                }`}
+              >
+                {newsStatus === 'ready' && showArticleImage ? (
                   <img
-                    src="/assets/pawfinder-paw.png"
-                    alt=""
-                    className="news-visual-paw"
+                    src={activeArticle.image}
+                    alt={activeArticle.title}
+                    className="news-visual-img"
+                    onError={() => setFailedImageUrl(activeArticle.image)}
                   />
-                </div>
-                <span className="news-badge">Coming Soon</span>
+                ) : (
+                  <div className="news-visual-circle" aria-hidden="true">
+                    <img
+                      src="/assets/pawfinder-paw.png"
+                      alt=""
+                      className="news-visual-paw"
+                    />
+                  </div>
+                )}
+                <span className="news-badge">
+                  {newsStatus === 'ready' && activeArticle
+                    ? activeArticle.categoryLabel || activeArticle.source
+                    : newsStatus === 'loading'
+                    ? 'Updating...'
+                    : 'Animal News'}
+                </span>
               </div>
 
               <div className="news-body">
-                <h3>Daily Updates &amp; Care Tips</h3>
-                <p>
-                  This space is reserved for daily animal news, rescue updates,
-                  and helpful pet-care stories.
-                </p>
-                <div className="news-actions">
-                  <Link to="/pets" className="btn btn-primary news-btn">
-                    Browse Pets
-                  </Link>
-                  <Link to="/lost-found" className="btn btn-secondary news-btn">
-                    Lost &amp; Found
-                  </Link>
-                </div>
+                {newsStatus === 'loading' && (
+                  <>
+                    <span className="news-meta">Daily Animal News</span>
+                    <h3>Loading Today&apos;s Stories...</h3>
+                    <p>
+                      Fetching animal facts, discoveries, and heartwarming
+                      stories.
+                    </p>
+                  </>
+                )}
+
+                {newsStatus === 'error' && (
+                  <>
+                    <span className="news-meta">Daily Animal News</span>
+                    <h3>News Temporarily Unavailable</h3>
+                    <p>{newsError}</p>
+                    <div className="news-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary news-btn"
+                        onClick={() => loadNews()}
+                      >
+                        Try Again
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {newsStatus === 'empty' && (
+                  <>
+                    <span className="news-meta">Daily Animal News</span>
+                    <h3>No Recent Stories Found</h3>
+                    <p>
+                      Check back soon for new animal facts, discoveries, and
+                      heartwarming stories.
+                    </p>
+                    <div className="news-actions">
+                      <button
+                        type="button"
+                        className="btn btn-secondary news-btn"
+                        onClick={() => loadNews()}
+                      >
+                        Refresh
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                {newsStatus === 'ready' && activeArticle && (
+                  <>
+                    <span className="news-meta">
+                      {activeArticle.type === 'fact'
+                        ? `Educational Fact${
+                            activeArticle.source
+                              ? ` • ${activeArticle.source}`
+                              : ''
+                          }`
+                        : `${formatPublishedDate(activeArticle.publishedAt)}${
+                            activeArticle.source
+                              ? ` • ${activeArticle.source}`
+                              : ''
+                          }`}
+                    </span>
+                    <h3 title={activeArticle.title}>{activeArticle.title}</h3>
+                    {activeArticle.description && (
+                      <p>{activeArticle.description}</p>
+                    )}
+                    <div className="news-actions">
+                      <a
+                        href={activeArticle.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-primary news-btn"
+                      >
+                        {activeArticle.type === 'fact'
+                          ? 'Verify Source'
+                          : 'Read Full Story'}
+                      </a>
+
+                      {articles.length > 1 && (
+                        <div
+                          className="news-pager"
+                          aria-label="Article navigation"
+                        >
+                          <button
+                            type="button"
+                            className="news-pager-btn"
+                            onClick={handlePrevNews}
+                            aria-label="Previous article"
+                          >
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                          </button>
+                          <span className="news-pager-count">
+                            {currentNewsIndex + 1} / {articles.length}
+                          </span>
+                          <button
+                            type="button"
+                            className="news-pager-btn"
+                            onClick={handleNextNews}
+                            aria-label="Next article"
+                          >
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
             </article>
           </div>
@@ -235,7 +427,7 @@ function Home() {
         <div className="container">
           <div className="section-heading">
             <div className="section-title-row">
-              <PawIcon size={24} withCircle circleBg="var(--color-pastel-blue)" />
+              <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
               <h2>Meet Your Future Best Friend</h2>
             </div>
             <p>A few of the wonderful companions waiting to meet you.</p>
@@ -251,6 +443,7 @@ function Home() {
                     className="animal-image"
                   />
                   <span className="animal-species-badge">{animal.species}</span>
+                  <FavoriteHeartButton pet={animal} />
                 </div>
                 <div className="animal-card-body">
                   <h3>{animal.name}</h3>

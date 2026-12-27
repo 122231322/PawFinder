@@ -1,0 +1,112 @@
+.share-icon-wrap {
+  position: absolute;
+  top: 0.75rem;
+  right: 3.5rem;
+  z-index: 3;
+}
+
+.share-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(252, 172, 209, 0.75);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  color: #4e3b31;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(78, 59, 49, 0.14);
+  transition: transform 0.18s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme='black'] .share-icon-btn {
+  background: rgba(28, 22, 26, 0.82);
+  border-color: rgba(252, 172, 209, 0.65);
+  color: #fcacd1;
+}
+
+.share-icon-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(252, 172, 209, 0.38);
+}
+
+.share-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.share-icon-svg,
+.share-btn-svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.share-btn-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.share-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.share-toast {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  white-space: nowrap;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background-color: #4e3b31;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+  z-index: 6;
+  animation: shareToastIn 0.18s ease-out both;
+}
+
+.share-toast-inline {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+[data-theme='black'] .share-toast {
+  background-color: #fcacd1;
+  color: #2c2026;
+}
+
+@keyframes shareToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.share-toast-inline {
+  animation: shareToastInlineIn 0.18s ease-out both;
+}
+
+@keyframes shareToastInlineIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

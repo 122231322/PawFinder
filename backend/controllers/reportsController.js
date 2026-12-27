@@ -1,6 +1,21 @@
 const crypto = require('node:crypto');
+const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const Report = require('../models/Report');
+
+function extractOptionalUserId(req) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+  const token = authHeader.split(' ')[1];
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    return decoded?.userId || null;
+  } catch {
+    return null;
+  }
+}
 
 const COOLDOWN_MS = 30 * 60 * 1000;
 
@@ -107,6 +122,7 @@ exports.createReport = async (req, res) => {
     }
 
     const ownerToken = crypto.randomBytes(24).toString('hex');
+    const creatorUserId = extractOptionalUserId(req);
     const now = new Date();
 
     const created = await Report.create({
@@ -118,6 +134,7 @@ exports.createReport = async (req, res) => {
       additional_info: nextInfo,
       photo: nextPhoto,
       owner_token: ownerToken,
+      creator_user_id: creatorUserId,
       last_refreshed_at: now,
     });
 
@@ -264,5 +281,47 @@ exports.refreshReport = async (req, res) => {
     return res.status(200).json(updated.toJSON());
   } catch (error) {
     return handleReportError(res, error, 'Error refreshing report:');
+  }
+};
+
+exports.deleteReport = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid report ID.' });
+    }
+
+    const existing = await Report.findById(id).select('+owner_token');
+
+    if (!existing) {
+      return res.status(404).json({ error: 'Listing not found.' });
+    }
+
+    const authUserId = req.user?.userId ? String(req.user.userId) : null;
+    const ownerTokenHeader = req.headers['x-owner-token'];
+
+    const isCreator =
+      existing.creator_user_id &&
+      authUserId &&
+      existing.creator_user_id.toString() === authUserId;
+    const isLegacyTokenOwner =
+      !existing.creator_user_id &&
+      tokensMatch(ownerTokenHeader, existing.owner_token);
+
+    if (!isCreator && !isLegacyTokenOwner) {
+      return res
+        .status(403)
+        .json({ error: 'You are not authorized to delete this listing.' });
+    }
+
+    await Report.findByIdAndDelete(id);
+
+    return res.status(200).json({
+      message: 'Listing deleted successfully.',
+      id,
+    });
+  } catch (error) {
+    return handleReportError(res, error, 'Error deleting report:');
   }
 };

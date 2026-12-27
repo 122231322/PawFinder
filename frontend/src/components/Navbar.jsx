@@ -121,6 +121,26 @@ function Navbar() {
 
           <div className="navbar-account-group">
             <NavLink
+              to="/favorites"
+              className="nav-link navbar-action-pill"
+              onClick={closeMenu}
+            >
+              <svg
+                className="navbar-action-icon navbar-favorites-heart"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#FCACD1"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-4.5-9.5-8.8C.6 8.8 2.5 4.5 6.4 4.5c2.2 0 4 1.2 5.6 3.1 1.6-1.9 3.4-3.1 5.6-3.1 3.9 0 5.8 4.3 3.9 7.7C19 16.5 12 21 12 21z" />
+              </svg>
+              <span>Favorites</span>
+            </NavLink>
+
+            <NavLink
               to="/chats"
               className="nav-link navbar-action-pill"
               onClick={closeMenu}
@@ -129,7 +149,7 @@ function Navbar() {
                 className="navbar-action-icon"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
+                stroke="#FCACD1"
                 strokeWidth="1.9"
                 strokeLinecap="round"
                 strokeLinejoin="round"

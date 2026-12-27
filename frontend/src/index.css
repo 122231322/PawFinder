@@ -94,11 +94,17 @@ img {
   font-weight: 700;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   transform: translateY(-2px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -107,7 +113,7 @@ img {
   box-shadow: var(--shadow-sm);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
   box-shadow: var(--shadow-md);
 }
@@ -119,9 +125,53 @@ img {
   box-shadow: var(--shadow-sm);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   background-color: var(--color-secondary-hover);
   box-shadow: var(--shadow-md);
+}
+
+/* Meet [Pet Name] & Adopt [Pet Name] — Simple #FFD9EF -> #FCACD1 gradient + existing Paw PNG */
+.btn.btn-paw-tab {
+  position: relative;
+  border-radius: 16px;
+  padding: 0.72rem 1.4rem 0.72rem 2.65rem;
+  margin-left: 16px;
+  background: linear-gradient(135deg, #FFD9EF 0%, #FCACD1 100%);
+  color: #4e3b31;
+  border: 1.5px solid #FCACD1;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn.btn-paw-tab::after {
+  content: none;
+}
+
+.btn.btn-paw-tab:hover:not(:disabled) {
+  background: linear-gradient(135deg, #FFD9EF 0%, #FCACD1 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-paw-sticker {
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  transform: translateY(-50%) rotate(-8deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(93, 52, 40, 0.2));
+  transition: transform 0.22s ease;
+}
+
+.btn.btn-paw-tab:hover:not(:disabled) .btn-paw-sticker {
+  transform: translateY(-54%) rotate(-14deg) scale(1.06);
+}
+
+[data-theme='black'] .btn.btn-paw-tab {
+  color: #231d26;
+  border-color: #FCACD1;
 }
 
 /* Shared Page Header */

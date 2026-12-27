@@ -11,6 +11,8 @@ const reportsRouter = require('./routes/reports');
 const petsRouter = require('./routes/pets');
 const authRouter = require('./routes/auth');
 const aiRouter = require('./routes/ai');
+const favoritesRouter = require('./routes/favorites');
+const newsRouter = require('./routes/news');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -40,6 +42,8 @@ app.use('/api/reports', reportsRouter);
 app.use('/api/pets', petsRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/ai', aiRouter);
+app.use('/api/favorites', favoritesRouter);
+app.use('/api/news', newsRouter);
 
 // Start server
 async function startServer() {
