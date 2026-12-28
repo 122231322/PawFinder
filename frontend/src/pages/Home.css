@@ -763,8 +763,7 @@
 }
 
 [data-theme='black'] .hero-description {
-  color: var(--color-bright-pink);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+  color: #111111;
 }
 
 [data-theme='black'] .hero-image-light {
