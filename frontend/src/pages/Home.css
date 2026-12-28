@@ -753,6 +753,18 @@
   background-image: url('/assets/hero-bg-black.jpg');
 }
 
+[data-theme='black'] .hero-badge {
+  color: #ffffff;
+}
+
+[data-theme='black'] .hero-slogan {
+  color: #fdf4f8;
+}
+
+[data-theme='black'] .hero-description {
+  color: #e8dae1;
+}
+
 [data-theme='black'] .hero-image-light {
   display: none;
 }
@@ -817,6 +829,20 @@
 }
 
 @media (max-width: 640px) {
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .hero-actions .hero-action-btn {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
   .explore-pills {
     grid-template-columns: repeat(2, 1fr);
   }
