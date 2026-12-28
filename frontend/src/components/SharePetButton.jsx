@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { sharePetListing } from '../utils/sharePet';
+import { useLanguage } from '../context/LanguageContext';
 import './SharePetButton.css';
 
 function SharePetButton({ pet, variant = 'icon', className = '' }) {
+  const { t } = useLanguage();
   const [feedback, setFeedback] = useState('');
   const timerRef = useRef(null);
 
@@ -31,10 +33,10 @@ function SharePetButton({ pet, variant = 'icon', className = '' }) {
     try {
       const result = await sharePetListing(pet);
       if (result.method === 'clipboard') {
-        showFeedback('Link copied!');
+        showFeedback(t('favorites.copied'));
       }
     } catch {
-      showFeedback('Could not copy link');
+      showFeedback(t('favorites.shareError'));
     }
   };
 
@@ -67,7 +69,7 @@ function SharePetButton({ pet, variant = 'icon', className = '' }) {
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
             <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
           </svg>
-          <span>Share</span>
+          <span>{t('favorites.share')}</span>
         </button>
 
         {feedback && (

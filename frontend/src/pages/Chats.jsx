@@ -6,20 +6,62 @@ import './Chats.css';
 const SAMPLE_CONVERSATIONS = [
   {
     id: 1,
-    name: 'Nino (Luna’s Caregiver)',
+    personName: 'Nino',
+    petName: 'Luna',
+    roleType: 'caregiver',
     preview: 'Hi! Luna is very friendly and ready to meet.',
     time: '10:30 AM',
   },
   {
     id: 2,
-    name: 'Giorgi (Milo’s Foster)',
+    personName: 'Giorgi',
+    petName: 'Milo',
+    roleType: 'foster',
     preview: 'Milo loves sunny windows and gentle play.',
     time: 'Yesterday',
   },
 ];
 
+function formatTime24Hour(timeValue, t) {
+  if (!timeValue) return '';
+  if (timeValue === 'Yesterday') return t('chats.yesterday');
+
+  const amPmMatch = String(timeValue)
+    .trim()
+    .match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (amPmMatch) {
+    let hours = Number(amPmMatch[1]);
+    const minutes = amPmMatch[2];
+    const period = amPmMatch[3].toUpperCase();
+    if (period === 'PM' && hours !== 12) hours += 12;
+    if (period === 'AM' && hours === 12) hours = 0;
+    return `${String(hours).padStart(2, '0')}:${minutes}`;
+  }
+
+  const parsed = new Date(timeValue);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toLocaleTimeString('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+  }
+
+  return timeValue;
+}
+
 function Chats() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const formatParticipantLabel = (chat) => {
+    const roleLabel = t(`chats.${chat.roleType}`);
+    if (language === 'ka') {
+      return `${chat.personName} (${roleLabel})`;
+    }
+    return `${chat.personName} (${chat.petName}’s ${roleLabel})`;
+  };
+
+  const activeChat = SAMPLE_CONVERSATIONS[0];
 
   return (
     <section className="page-section">
@@ -47,8 +89,8 @@ function Chats() {
                 className={`chat-thread ${index === 0 ? 'is-active' : ''}`}
               >
                 <div className="chat-thread-top">
-                  <strong>{chat.name}</strong>
-                  <span>{chat.time}</span>
+                  <strong>{formatParticipantLabel(chat)}</strong>
+                  <span>{formatTime24Hour(chat.time, t)}</span>
                 </div>
                 <p>{chat.preview}</p>
               </div>
@@ -57,7 +99,7 @@ function Chats() {
 
           <div className="chats-window">
             <div className="chats-window-header">
-              <strong>Nino (Luna’s Caregiver)</strong>
+              <strong>{formatParticipantLabel(activeChat)}</strong>
               <span className="chat-status-badge">{t('chats.online')}</span>
             </div>
 

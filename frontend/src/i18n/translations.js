@@ -223,6 +223,7 @@ export const translations = {
     'favorites.remove': 'Remove',
     'favorites.share': 'Share',
     'favorites.copied': 'Link copied!',
+    'favorites.shareError': 'Could not copy link',
     'favorites.loginTitle': 'Save Your Favorite Pets',
     'favorites.loginDesc':
       'Log in or create an account to save your favorite companions and access them from any device.',
@@ -235,6 +236,9 @@ export const translations = {
     'chats.placeholder': 'Type a message...',
     'chats.send': 'Send',
     'chats.noThreads': 'No conversations yet.',
+    'chats.yesterday': 'Yesterday',
+    'chats.caregiver': 'Caregiver',
+    'chats.foster': 'Foster',
 
     // Lost & Found
     'lf.title': 'Lost & Found',
@@ -274,6 +278,56 @@ export const translations = {
     'lf.successTitle': 'Report Submitted!',
     'lf.successDesc': 'Thank you for helping keep pets safe.',
     'lf.requiredError': 'Please fill in all required fields.',
+    'lf.lostPageTitle': 'I Lost My Pet',
+    'lf.lostPageSubtitle':
+      "Let's help bring your furry friend home! Please provide the information below so others can recognize and help find your pet.",
+    'lf.lostSuccessTitle': 'Lost Pet Report Submitted!',
+    'lf.lostSuccessDescPrefix': 'Your report for',
+    'lf.lostSuccessDescSuffix':
+      'has been saved and is now visible in the Lost Animals section.',
+    'lf.viewLostFound': 'View Lost & Found',
+    'lf.lostNameLabel': "Pet's Name",
+    'lf.lostNamePlaceholder': 'e.g. Luna',
+    'lf.lostAgeLabel': "Pet's Age",
+    'lf.lostAgePlaceholder': 'e.g. 2 years',
+    'lf.lostLocationLabel': 'Last Known Location',
+    'lf.lostLocationPlaceholder': 'e.g. Vake Park, Tbilisi',
+    'lf.lostPhoneLabel': 'My Phone Number',
+    'lf.lostPhonePlaceholder': 'e.g. +995 555 12 34 56',
+    'lf.photoLabel': "Pet's Photo",
+    'lf.choosePhoto': 'Choose Photo',
+    'lf.lostPhotoAlt': 'Lost pet preview',
+    'lf.additionalInfoLabel': 'Additional Information (Optional)',
+    'lf.lostInfoPlaceholder':
+      "Describe your pet's appearance, collar, when they went missing, or any helpful details...",
+    'lf.submitting': 'Submitting...',
+    'lf.submitLostReport': 'Submit Lost Pet Report',
+    'lf.errLostName': "Please enter your pet's name.",
+    'lf.errLostAge': "Please enter your pet's age.",
+    'lf.errLostLocation': 'Please enter the last known location.',
+    'lf.errLostPhoto': 'Please upload a photo of your pet.',
+    'lf.errLostPhone': 'Please enter your phone number.',
+    'lf.errLostPhoneInvalid':
+      'Please enter a valid phone number (at least 7 digits).',
+    'lf.errSubmitReport': 'Failed to submit report.',
+    'lf.foundPageTitle': 'I Found a Pet',
+    'lf.foundPageSubtitle':
+      'Found a little lost friend? Share the details below to help reunite them with their family.',
+    'lf.foundSuccessTitle': 'Found Pet Report Submitted!',
+    'lf.foundSuccessDesc':
+      'Thank you for helping! Your report has been saved and is now visible in the Found Animals section.',
+    'lf.foundLocationLabel': 'Where the Pet Was Found',
+    'lf.foundLocationPlaceholder': 'e.g. Rustaveli Avenue, Tbilisi',
+    'lf.foundContactLabel': "Finder's Phone Number or Contact Info",
+    'lf.foundContactPlaceholder': 'e.g. +995 555 98 76 54 or email',
+    'lf.foundPhotoAlt': 'Found pet preview',
+    'lf.foundInfoPlaceholder':
+      "Describe the animal's appearance, behavior, condition, or circumstances in which it was found...",
+    'lf.submitFoundReport': 'Submit Found Pet Report',
+    'lf.errFoundLocation': 'Please enter where the pet was found.',
+    'lf.errFoundPhoto': 'Please upload a photo of the found pet.',
+    'lf.errFoundContact':
+      'Please provide your phone number or contact information.',
 
     // Auth (Login / Register)
     'auth.loginTitle': 'Welcome Back',
@@ -445,7 +499,7 @@ export const translations = {
     'findPet.previewWelcomeTitle': 'ცხოველის ნახვა',
     'findPet.previewWelcomeDesc':
       'მიიტანე კურსორი ნებისმიერ ბარათზე ფოტოებისა და დეტალების სანახავად.',
-    'findPet.viewFullProfile': 'სრული პროფილის ნახვა',
+    'findPet.viewFullProfile': 'პროფილის ნახვა',
 
     // Pet Profile
     'petProfile.back': 'უკან ძებნაზე',
@@ -525,6 +579,7 @@ export const translations = {
     'favorites.remove': 'წაშლა',
     'favorites.share': 'გაზიარება',
     'favorites.copied': 'ბმული დაკოპირდა!',
+    'favorites.shareError': 'ბმულის კოპირება ვერ მოხერხდა',
     'favorites.loginTitle': 'შეინახე შენი რჩეული ცხოველები',
     'favorites.loginDesc':
       'შედი ან შექმენი ანგარიში, რომ შეინახო საყვარელი მეგობრები და ნახო ნებისმიერი მოწყობილობიდან.',
@@ -537,13 +592,16 @@ export const translations = {
     'chats.placeholder': 'დაწერე შეტყობინება...',
     'chats.send': 'გაგზავნა',
     'chats.noThreads': 'მიმოწერები ჯერ არ არის.',
+    'chats.yesterday': 'გუშინ',
+    'chats.caregiver': 'მზრუნველი',
+    'chats.foster': 'აღმზრდელი',
 
     // Lost & Found
     'lf.title': 'დაკარგული და ნაპოვნი',
     'lf.subtitle':
       'დაეხმარე დაკარგულ ცხოველებს სახლში დაბრუნებაში ან განათავსე ინფორმაცია ნაპოვნზე.',
-    'lf.reportLostBtn': 'დაკარგულის დამატება',
-    'lf.reportFoundBtn': 'ნაპოვნის დამატება',
+    'lf.reportLostBtn': 'დავკარგე ცხოველი',
+    'lf.reportFoundBtn': 'ვიპოვე ცხოველი',
     'lf.lostTitle': 'დაკარგული ცხოველები',
     'lf.lostBadge': 'დაკარგული',
     'lf.lostDesc': 'ცხოველები, რომლებიც ამჟამად იძებნებიან.',
@@ -574,6 +632,56 @@ export const translations = {
     'lf.successTitle': 'განცხადება გაიგზავნა!',
     'lf.successDesc': 'მადლობა, რომ ზრუნავ ცხოველების უსაფრთხოებაზე.',
     'lf.requiredError': 'გთხოვთ შეავსოთ ყველა სავალდებულო ველი.',
+    'lf.lostPageTitle': 'დავკარგე ცხოველი',
+    'lf.lostPageSubtitle':
+      'დაგვეხმარე შენი მეგობრის სახლში დაბრუნებაში! გთხოვ, შეავსე ქვემოთ მოცემული ინფორმაცია, რათა სხვებმაც შეძლონ მისი ამოცნობა და პოვნა.',
+    'lf.lostSuccessTitle': 'დაკარგული ცხოველის განცხადება გაიგზავნა!',
+    'lf.lostSuccessDescPrefix': 'შენი განცხადება',
+    'lf.lostSuccessDescSuffix':
+      '-ს შესახებ შენახულია და უკვე ჩანს დაკარგული ცხოველების განყოფილებაში.',
+    'lf.viewLostFound': 'დაკარგული და ნაპოვნის ნახვა',
+    'lf.lostNameLabel': 'ცხოველის სახელი',
+    'lf.lostNamePlaceholder': 'მაგ: ლუნა',
+    'lf.lostAgeLabel': 'ცხოველის ასაკი',
+    'lf.lostAgePlaceholder': 'მაგ: 2 წელი',
+    'lf.lostLocationLabel': 'ბოლოს ნანახი ადგილი',
+    'lf.lostLocationPlaceholder': 'მაგ: ვაკის პარკი, თბილისი',
+    'lf.lostPhoneLabel': 'ჩემი ტელეფონის ნომერი',
+    'lf.lostPhonePlaceholder': 'მაგ: +995 555 12 34 56',
+    'lf.photoLabel': 'ცხოველის ფოტო',
+    'lf.choosePhoto': 'ფოტოს არჩევა',
+    'lf.lostPhotoAlt': 'დაკარგული ცხოველის ფოტო',
+    'lf.additionalInfoLabel': 'დამატებითი ინფორმაცია (არასავალდებულო)',
+    'lf.lostInfoPlaceholder':
+      'აღწერე ცხოველის გარეგნობა, საყელო, დაკარგვის დრო ან სხვა საჭირო დეტალები...',
+    'lf.submitting': 'იგზავნება...',
+    'lf.submitLostReport': 'დაკარგული ცხოველის განცხადების გაგზავნა',
+    'lf.errLostName': 'გთხოვთ, შეიყვანეთ ცხოველის სახელი.',
+    'lf.errLostAge': 'გთხოვთ, შეიყვანეთ ცხოველის ასაკი.',
+    'lf.errLostLocation': 'გთხოვთ, მიუთითეთ ბოლოს ნანახი ადგილი.',
+    'lf.errLostPhoto': 'გთხოვთ, ატვირთეთ ცხოველის ფოტო.',
+    'lf.errLostPhone': 'გთხოვთ, შეიყვანეთ ტელეფონის ნომერი.',
+    'lf.errLostPhoneInvalid':
+      'გთხოვთ, შეიყვანეთ სწორი ტელეფონის ნომერი (მინიმუმ 7 ციფრი).',
+    'lf.errSubmitReport': 'განცხადების გაგზავნა ვერ მოხერხდა.',
+    'lf.foundPageTitle': 'ვიპოვე ცხოველი',
+    'lf.foundPageSubtitle':
+      'იპოვე დაკარგული მეგობარი? გააზიარე დეტალები, რომ მის ოჯახთან დაბრუნებაში დაგვეხმარო.',
+    'lf.foundSuccessTitle': 'ნაპოვნი ცხოველის განცხადება გაიგზავნა!',
+    'lf.foundSuccessDesc':
+      'მადლობა დახმარებისთვის! შენი განცხადება შენახულია და უკვე ჩანს ნაპოვნი ცხოველების განყოფილებაში.',
+    'lf.foundLocationLabel': 'სად იპოვე ცხოველი',
+    'lf.foundLocationPlaceholder': 'მაგ: რუსთაველის გამზირი, თბილისი',
+    'lf.foundContactLabel': 'მპოვნელის ტელეფონის ნომერი ან საკონტაქტო ინფორმაცია',
+    'lf.foundContactPlaceholder': 'მაგ: +995 555 98 76 54 ან ელფოსტა',
+    'lf.foundPhotoAlt': 'ნაპოვნი ცხოველის ფოტო',
+    'lf.foundInfoPlaceholder':
+      'აღწერე ცხოველის გარეგნობა, ქცევა, მდგომარეობა ან პოვნის გარემოებები...',
+    'lf.submitFoundReport': 'ნაპოვნი ცხოველის განცხადების გაგზავნა',
+    'lf.errFoundLocation': 'გთხოვთ, მიუთითეთ სად იპოვეთ ცხოველი.',
+    'lf.errFoundPhoto': 'გთხოვთ, ატვირთეთ ნაპოვნი ცხოველის ფოტო.',
+    'lf.errFoundContact':
+      'გთხოვთ, მიუთითეთ ტელეფონის ნომერი ან საკონტაქტო ინფორმაცია.',
 
     // Auth (Login / Register)
     'auth.loginTitle': 'მოგესალმებით',

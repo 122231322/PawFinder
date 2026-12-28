@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import { createReport } from '../utils/reportsApi';
+import { useLanguage } from '../context/LanguageContext';
 import './LostFoundForm.css';
 
 function ReportFoundPet() {
+  const { t } = useLanguage();
   const [foundLocation, setFoundLocation] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [additionalInfo, setAdditionalInfo] = useState('');
@@ -28,14 +30,13 @@ function ReportFoundPet() {
   const validate = () => {
     const nextErrors = {};
     if (!foundLocation.trim()) {
-      nextErrors.foundLocation = 'Please enter where the pet was found.';
+      nextErrors.foundLocation = t('lf.errFoundLocation');
     }
     if (!photoDataUrl) {
-      nextErrors.photo = 'Please upload a photo of the found pet.';
+      nextErrors.photo = t('lf.errFoundPhoto');
     }
     if (!contactInfo.trim()) {
-      nextErrors.contactInfo =
-        'Please provide your phone number or contact information.';
+      nextErrors.contactInfo = t('lf.errFoundContact');
     }
     return nextErrors;
   };
@@ -61,7 +62,7 @@ function ReportFoundPet() {
       setErrors({});
       setSubmitted(true);
     } catch (err) {
-      setSubmitError(err.message || 'Failed to submit report.');
+      setSubmitError(err.message || t('lf.errSubmitReport'));
     } finally {
       setSubmitting(false);
     }
@@ -72,29 +73,23 @@ function ReportFoundPet() {
       <div className="container">
         <div className="lf-form-back">
           <Link to="/lost-found" className="btn btn-secondary">
-            ← Back to Lost &amp; Found
+            ← {t('lf.backToLostFound')}
           </Link>
         </div>
 
         <div className="lf-form-card lf-form-card-found">
           <header className="lf-form-header">
             <PawIcon size={24} withCircle circleBg="var(--color-pastel-blue)" />
-            <h1>I Found a Pet</h1>
-            <p>
-              Found a little lost friend? Share the details below to help
-              reunite them with their family.
-            </p>
+            <h1>{t('lf.foundPageTitle')}</h1>
+            <p>{t('lf.foundPageSubtitle')}</p>
           </header>
 
           {submitted ? (
             <div className="lf-success-box" role="status">
-              <h2>Found Pet Report Submitted!</h2>
-              <p>
-                Thank you for helping! Your report has been saved and is now
-                visible in the Found Animals section.
-              </p>
+              <h2>{t('lf.foundSuccessTitle')}</h2>
+              <p>{t('lf.foundSuccessDesc')}</p>
               <Link to="/lost-found" className="btn btn-primary">
-                View Lost &amp; Found
+                {t('lf.viewLostFound')}
               </Link>
             </div>
           ) : (
@@ -102,12 +97,13 @@ function ReportFoundPet() {
               {submitError && <span className="field-error">{submitError}</span>}
               <div className="lf-field">
                 <label htmlFor="found-location">
-                  Where the Pet Was Found <span className="required-star">*</span>
+                  {t('lf.foundLocationLabel')}{' '}
+                  <span className="required-star">*</span>
                 </label>
                 <input
                   id="found-location"
                   type="text"
-                  placeholder="e.g. Rustaveli Avenue, Tbilisi"
+                  placeholder={t('lf.foundLocationPlaceholder')}
                   value={foundLocation}
                   onChange={(e) => setFoundLocation(e.target.value)}
                 />
@@ -118,13 +114,13 @@ function ReportFoundPet() {
 
               <div className="lf-field">
                 <label htmlFor="found-contact">
-                  Finder&apos;s Phone Number or Contact Info{' '}
+                  {t('lf.foundContactLabel')}{' '}
                   <span className="required-star">*</span>
                 </label>
                 <input
                   id="found-contact"
                   type="text"
-                  placeholder="e.g. +995 555 98 76 54 or email"
+                  placeholder={t('lf.foundContactPlaceholder')}
                   value={contactInfo}
                   onChange={(e) => setContactInfo(e.target.value)}
                 />
@@ -135,10 +131,10 @@ function ReportFoundPet() {
 
               <div className="lf-field">
                 <label htmlFor="found-photo">
-                  Pet&apos;s Photo <span className="required-star">*</span>
+                  {t('lf.photoLabel')} <span className="required-star">*</span>
                 </label>
                 <label htmlFor="found-photo" className="btn btn-secondary upload-btn">
-                  Choose Photo
+                  {t('lf.choosePhoto')}
                 </label>
                 <input
                   id="found-photo"
@@ -151,7 +147,7 @@ function ReportFoundPet() {
                   <div className="photo-preview-wrap">
                     <img
                       src={photoDataUrl}
-                      alt="Found pet preview"
+                      alt={t('lf.foundPhotoAlt')}
                       className="photo-preview-img"
                     />
                   </div>
@@ -162,13 +158,11 @@ function ReportFoundPet() {
               </div>
 
               <div className="lf-field">
-                <label htmlFor="found-info">
-                  Additional Information (Optional)
-                </label>
+                <label htmlFor="found-info">{t('lf.additionalInfoLabel')}</label>
                 <textarea
                   id="found-info"
                   rows={4}
-                  placeholder="Describe the animal's appearance, behavior, condition, or circumstances in which it was found..."
+                  placeholder={t('lf.foundInfoPlaceholder')}
                   value={additionalInfo}
                   onChange={(e) => setAdditionalInfo(e.target.value)}
                 />
@@ -179,7 +173,7 @@ function ReportFoundPet() {
                 className="btn btn-primary lf-submit-btn"
                 disabled={submitting}
               >
-                {submitting ? 'Submitting...' : 'Submit Found Pet Report'}
+                {submitting ? t('lf.submitting') : t('lf.submitFoundReport')}
               </button>
             </form>
           )}

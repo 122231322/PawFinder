@@ -371,6 +371,10 @@
   margin-top: 0.15rem;
 }
 
+.preview-breed .breed-line {
+  display: block;
+}
+
 .preview-details-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -70,6 +70,10 @@
   margin-top: 0.25rem;
 }
 
+.profile-breed .breed-line {
+  display: block;
+}
+
 .profile-facts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PawIcon from '../components/PawIcon';
 import { createReport } from '../utils/reportsApi';
+import { useLanguage } from '../context/LanguageContext';
 import './LostFoundForm.css';
 
 function ReportLostPet() {
+  const { t } = useLanguage();
   const [petName, setPetName] = useState('');
   const [petAge, setPetAge] = useState('');
   const [lastLocation, setLastLocation] = useState('');
@@ -29,19 +31,19 @@ function ReportLostPet() {
 
   const validate = () => {
     const nextErrors = {};
-    if (!petName.trim()) nextErrors.petName = "Please enter your pet's name.";
-    if (!petAge.trim()) nextErrors.petAge = "Please enter your pet's age.";
+    if (!petName.trim()) nextErrors.petName = t('lf.errLostName');
+    if (!petAge.trim()) nextErrors.petAge = t('lf.errLostAge');
     if (!lastLocation.trim()) {
-      nextErrors.lastLocation = 'Please enter the last known location.';
+      nextErrors.lastLocation = t('lf.errLostLocation');
     }
     if (!photoDataUrl) {
-      nextErrors.photo = 'Please upload a photo of your pet.';
+      nextErrors.photo = t('lf.errLostPhoto');
     }
     const phoneDigits = phone.replace(/[^\d]/g, '');
     if (!phone.trim()) {
-      nextErrors.phone = 'Please enter your phone number.';
+      nextErrors.phone = t('lf.errLostPhone');
     } else if (phoneDigits.length < 7) {
-      nextErrors.phone = 'Please enter a valid phone number (at least 7 digits).';
+      nextErrors.phone = t('lf.errLostPhoneInvalid');
     }
     return nextErrors;
   };
@@ -69,7 +71,7 @@ function ReportLostPet() {
       setErrors({});
       setSubmitted(true);
     } catch (err) {
-      setSubmitError(err.message || 'Failed to submit report.');
+      setSubmitError(err.message || t('lf.errSubmitReport'));
     } finally {
       setSubmitting(false);
     }
@@ -80,29 +82,26 @@ function ReportLostPet() {
       <div className="container">
         <div className="lf-form-back">
           <Link to="/lost-found" className="btn btn-secondary">
-            ← Back to Lost &amp; Found
+            ← {t('lf.backToLostFound')}
           </Link>
         </div>
 
         <div className="lf-form-card">
           <header className="lf-form-header">
             <PawIcon size={24} withCircle circleBg="var(--color-pastel-pink)" />
-            <h1>I Lost My Pet</h1>
-            <p>
-              Let&apos;s help bring your furry friend home! Please provide the
-              information below so others can recognize and help find your pet.
-            </p>
+            <h1>{t('lf.lostPageTitle')}</h1>
+            <p>{t('lf.lostPageSubtitle')}</p>
           </header>
 
           {submitted ? (
             <div className="lf-success-box" role="status">
-              <h2>Lost Pet Report Submitted!</h2>
+              <h2>{t('lf.lostSuccessTitle')}</h2>
               <p>
-                Your report for <strong>{petName}</strong> has been saved and
-                is now visible in the Lost Animals section.
+                {t('lf.lostSuccessDescPrefix')} <strong>{petName}</strong>{' '}
+                {t('lf.lostSuccessDescSuffix')}
               </p>
               <Link to="/lost-found" className="btn btn-primary">
-                View Lost &amp; Found
+                {t('lf.viewLostFound')}
               </Link>
             </div>
           ) : (
@@ -110,12 +109,12 @@ function ReportLostPet() {
               {submitError && <span className="field-error">{submitError}</span>}
               <div className="lf-field">
                 <label htmlFor="lost-name">
-                  Pet&apos;s Name <span className="required-star">*</span>
+                  {t('lf.lostNameLabel')} <span className="required-star">*</span>
                 </label>
                 <input
                   id="lost-name"
                   type="text"
-                  placeholder="e.g. Luna"
+                  placeholder={t('lf.lostNamePlaceholder')}
                   value={petName}
                   onChange={(e) => setPetName(e.target.value)}
                 />
@@ -126,12 +125,12 @@ function ReportLostPet() {
 
               <div className="lf-field">
                 <label htmlFor="lost-age">
-                  Pet&apos;s Age <span className="required-star">*</span>
+                  {t('lf.lostAgeLabel')} <span className="required-star">*</span>
                 </label>
                 <input
                   id="lost-age"
                   type="text"
-                  placeholder="e.g. 2 years"
+                  placeholder={t('lf.lostAgePlaceholder')}
                   value={petAge}
                   onChange={(e) => setPetAge(e.target.value)}
                 />
@@ -142,12 +141,13 @@ function ReportLostPet() {
 
               <div className="lf-field">
                 <label htmlFor="lost-location">
-                  Last Known Location <span className="required-star">*</span>
+                  {t('lf.lostLocationLabel')}{' '}
+                  <span className="required-star">*</span>
                 </label>
                 <input
                   id="lost-location"
                   type="text"
-                  placeholder="e.g. Vake Park, Tbilisi"
+                  placeholder={t('lf.lostLocationPlaceholder')}
                   value={lastLocation}
                   onChange={(e) => setLastLocation(e.target.value)}
                 />
@@ -158,12 +158,13 @@ function ReportLostPet() {
 
               <div className="lf-field">
                 <label htmlFor="lost-phone">
-                  My Phone Number <span className="required-star">*</span>
+                  {t('lf.lostPhoneLabel')}{' '}
+                  <span className="required-star">*</span>
                 </label>
                 <input
                   id="lost-phone"
                   type="tel"
-                  placeholder="e.g. +995 555 12 34 56"
+                  placeholder={t('lf.lostPhonePlaceholder')}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -174,10 +175,10 @@ function ReportLostPet() {
 
               <div className="lf-field">
                 <label htmlFor="lost-photo">
-                  Pet&apos;s Photo <span className="required-star">*</span>
+                  {t('lf.photoLabel')} <span className="required-star">*</span>
                 </label>
                 <label htmlFor="lost-photo" className="btn btn-secondary upload-btn">
-                  Choose Photo
+                  {t('lf.choosePhoto')}
                 </label>
                 <input
                   id="lost-photo"
@@ -190,7 +191,7 @@ function ReportLostPet() {
                   <div className="photo-preview-wrap">
                     <img
                       src={photoDataUrl}
-                      alt="Lost pet preview"
+                      alt={t('lf.lostPhotoAlt')}
                       className="photo-preview-img"
                     />
                   </div>
@@ -201,13 +202,11 @@ function ReportLostPet() {
               </div>
 
               <div className="lf-field">
-                <label htmlFor="lost-info">
-                  Additional Information (Optional)
-                </label>
+                <label htmlFor="lost-info">{t('lf.additionalInfoLabel')}</label>
                 <textarea
                   id="lost-info"
                   rows={4}
-                  placeholder="Describe your pet's appearance, collar, when they went missing, or any helpful details..."
+                  placeholder={t('lf.lostInfoPlaceholder')}
                   value={additionalInfo}
                   onChange={(e) => setAdditionalInfo(e.target.value)}
                 />
@@ -218,7 +217,7 @@ function ReportLostPet() {
                 className="btn btn-primary lf-submit-btn"
                 disabled={submitting}
               >
-                {submitting ? 'Submitting...' : 'Submit Lost Pet Report'}
+                {submitting ? t('lf.submitting') : t('lf.submitLostReport')}
               </button>
             </form>
           )}

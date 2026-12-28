@@ -205,7 +205,9 @@ function Home() {
                 )}
                 <span className="news-badge">
                   {newsStatus === 'ready' && activeArticle
-                    ? activeArticle.categoryLabel || activeArticle.source
+                    ? activeArticle.categoryLabel === 'Animal Fact of the Day'
+                      ? t('home.newsFactPrefix')
+                      : activeArticle.categoryLabel || activeArticle.source
                     : newsStatus === 'loading'
                     ? t('home.newsUpdating')
                     : t('home.newsBadge')}

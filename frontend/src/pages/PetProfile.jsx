@@ -18,10 +18,14 @@ function PetProfile() {
   const { id } = useParams();
   const {
     t,
+    language,
     localizeSpecies,
     localizeGender,
     localizeLocation,
     localizeAge,
+    localizeBreed,
+    localizeTrait,
+    localizeDescription,
   } = useLanguage();
 
   const [animal, setAnimal] = useState(null);
@@ -136,7 +140,18 @@ function PetProfile() {
               </span>
               <h1>{animal.name}</h1>
               {animal.breed && (
-                <p className="profile-breed">{animal.breed}</p>
+                <p className="profile-breed">
+                  {language === 'ka' && localizeBreed(animal.breed) ? (
+                    <>
+                      <span className="breed-line">{animal.breed}</span>
+                      <span className="breed-line">
+                        {localizeBreed(animal.breed)}
+                      </span>
+                    </>
+                  ) : (
+                    animal.breed
+                  )}
+                </p>
               )}
             </div>
 
@@ -160,7 +175,7 @@ function PetProfile() {
               <div className="personality-tags">
                 {(animal.personality || []).map((trait) => (
                   <span key={trait} className="personality-tag">
-                    {trait}
+                    {localizeTrait(trait)}
                   </span>
                 ))}
               </div>
@@ -168,7 +183,9 @@ function PetProfile() {
 
             <div className="profile-section">
               <h2>{t('petProfile.about', { name: animal.name })}</h2>
-              <p className="profile-description">{animal.description}</p>
+              <p className="profile-description">
+                {localizeDescription(animal.description, animal)}
+              </p>
             </div>
 
             <div className="profile-actions">

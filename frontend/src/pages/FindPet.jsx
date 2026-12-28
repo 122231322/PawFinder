@@ -12,10 +12,12 @@ const KNOWN_TYPES = new Set(['dog', 'cat', 'bird', 'rabbit']);
 function FindPet() {
   const {
     t,
+    language,
     localizeSpecies,
     localizeGender,
     localizeLocation,
     localizeAge,
+    localizeBreed,
   } = useLanguage();
   const [pets, setPets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -347,7 +349,22 @@ function FindPet() {
                   <div className="preview-info">
                     <h3>{activePreview.name}</h3>
                     <p className="preview-breed">
-                      {activePreview.breed || localizeSpecies(activePreview.species)}
+                      {activePreview.breed ? (
+                        language === 'ka' && localizeBreed(activePreview.breed) ? (
+                          <>
+                            <span className="breed-line">
+                              {activePreview.breed}
+                            </span>
+                            <span className="breed-line">
+                              {localizeBreed(activePreview.breed)}
+                            </span>
+                          </>
+                        ) : (
+                          activePreview.breed
+                        )
+                      ) : (
+                        localizeSpecies(activePreview.species)
+                      )}
                     </p>
 
                     <dl className="preview-details-grid">
